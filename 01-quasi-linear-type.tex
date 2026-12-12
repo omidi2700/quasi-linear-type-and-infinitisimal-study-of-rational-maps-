@@ -1,0 +1,2345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor,microtype}
+\definecolor{navy}{HTML}{183B53}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Quasi-linear type maps: Tilting bundles on normalised graphs of rational maps},pdfauthor={}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\widowpenalty=9000
+\clubpenalty=9000
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{setting}[theorem]{Setting}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\Yn}{Y^{\nu}}
+\newcommand{\ratmap}{\dashrightarrow}
+\newcommand{\B}[1]{[B,~#1]}
+\newcommand{\Acon}{A_{\mathrm{con}}}
+\newcommand{\Dqc}{D_{\mathrm{Qch}}}
+\newcommand{\Db}{D^b}
+\newcommand{\coh}{\mathrm{coh}\,}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\ha}{\tilde\alpha}
+\newcommand{\sHom}{\mathcal{H}\mathit{om}}
+\newcommand{\sEnd}{\mathcal{E}\mathit{nd}}
+\newcommand{\sExt}{\mathcal{E}\mathit{xt}}
+\newcommand{\sHomst}{\underline{\mathcal{H}\mathit{om}}}
+\newcommand{\stab}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\lct}{lct}
+\DeclareMathOperator{\mld}{mld}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Bl}{Bl}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\Exc}{Exc}
+
+\title{\textcolor{navy}{Quasi-linear type maps}\\[3pt]
+\large Tilting bundles on normalised graphs of rational maps}
+\author{}
+\date{\vspace{-1.6em}\small Working draft \enspace$\cdot$\enspace 12 December 2026}
+
+\emergencystretch=2.5em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f$ be a rational map to projective space and let $p\colon\Yn\to X$ be its normalised graph.
+For an isolated base point with one-dimensional fibre and $R^1p_*\OO_{\Yn}=0$,
+we identify Birkar's fibre degree with the rank of the nontrivial part of a tilting bundle.
+We call the map \emph{quasi-linear type} if the reduced fibre is a projective line of polarisation
+degree one. Over a smooth surface the quasi-linear factors correspond to the simple complete
+ideals, and their product decomposition gives a direct-sum decomposition of the bundle.
+We compute the local intersection multiplicity of two general hyperplane pullbacks as a
+stable Hom length. The same number measures the change in negative first cohomology under
+the product of the maps.
+On a Du Val germ the highest root gives a sharp bound on the product of fibre degree and
+generalised log canonical threshold. For an isolated base point with Cartier hyperplane
+pullback on a normal Cohen--Macaulay germ of dimension $d$, we characterise linear type by
+a parameter ideal and by tilting of the first $d$ powers of the polarisation.
+In every dimension we describe factorisation both by generated line bundles
+and by complete ideals. We prove finiteness for a fixed class on a smooth
+germ. In each dimension at least three, the ratio of the longest to the
+shortest elementary factorisation is unbounded as the class varies.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+Throughout, $k$ is an algebraically closed field of characteristic zero, and \B{$\cdot$} refers to
+Birkar's paper \cite{B}. Notation and conventions are collected in \S\ref{ss:notation}.
+
+\subsection{Background}
+Let $X$ be a normal variety, $f\colon X\ratmap\PP^n$ a rational map and $x\in X$ a closed point.
+Birkar \cite{B} studies the normalised polarised graph
+\[
+X\xleftarrow{\ p\ }\Yn\xrightarrow{\ q\ }\PP^n,\qquad\OO_{\Yn}(1)=q^*\OO_{\PP^n}(1),
+\]
+and its scheme-theoretic fibre $\Yn_x$ with the restricted polarisation. The basic invariants are the
+fibre degree $\delta_x(f)=\deg\OO_{\Yn}(1)|_{\Yn_x}$, the generalised lc threshold $\lambda_x(f)$ and
+the minimal log discrepancy $\theta_x(f)$ of $\Yn$ over $x$. A map is of \emph{linear type} at $x$ if its polarised fibre satisfies $(\Yn_x,\OO_{\Yn}(1)|_{\Yn_x})\cong(\PP^l,\OO_{\PP^l}(1))$.
+
+Consider $(x:y)$, $(x^2:xy:y^2)$ and $(x^2:y^3)$ at the origin of a smooth plane.
+In all three examples the reduced fibre is $\PP^1$. The second map doubles the degree of
+the polarisation on that curve. The third retains degree one on the reduction and has generic
+multiplicity two. In the last two cases the bundle constructed below has rank two. It splits
+for the second map and is indecomposable for the third. The difference is visible in the
+factorisation of their complete base ideals.
+
+Two operations organise the surface theory. Taking a Segre product adds the
+bundles after pullback to a common graph. Taking the local intersection of
+two general hyperplane pullbacks gives the length of a space of morphisms
+between those bundles, modulo maps through a free sheaf.
+
+The starting point is Van den Bergh's construction of projective generators for
+contractions of relative dimension at most one \cite[\S\S3.2--3.5]{VdB}.
+In particular, \cite[Prop.~3.5.4]{VdB} already computes the ranks of the elementary
+bundles by component multiplicities in the complete local setting.
+We give a fibre calculation for an arbitrary generated ample polarisation, relate the
+resulting bundles to products of rational maps, and study their stable morphisms and
+endomorphism algebras. Throughout, products and factorisations are considered up to
+isomorphism of normalised polarised graphs over the source.
+
+\subsection{Results}
+All statements are local at $x$ on $X$. The first group of results concerns acyclic projective morphisms
+with fibres of dimension at most one (Setting~\ref{set:M}). For maps this means $\dim\Yn_x=1$ and
+$R^1p_*\OO_{\Yn}=0$ near $x$. This holds at each base point on a rational surface germ, and for maps on
+threefolds whose graph is a small modification with $Rp_*\OO_{\Yn}=\OO_X$.
+
+\begin{mainthm}[Thm.~\ref{thm:A}, \ref{thm:delta1}, \ref{thm:B}, \ref{thm:C}]\label{main:A}
+Let $f\colon X\ratmap\PP^n$ be singular at $x$, with $\dim\Yn_x=1$ and $R^1p_*\OO_{\Yn}=0$ near $x$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\dim_k\bigl((R^1p_*\OO_{\Yn}(-1))\otimes k(x)\bigr)=h^1\bigl(\Yn_x,\OO_{\Yn}(-1)|_{\Yn_x}\bigr)=\delta_x(f)-1$.
+\item $f$ is linear type at $x$ $\iff$ $\delta_x(f)=1$ $\iff$ $\bigl(R^1p_*\OO_{\Yn}(-1)\bigr)_x=0$.
+\item If $x$ is an isolated point of indeterminacy, then over a neighbourhood $U$ of $x$ there is a
+vector bundle $\cM_f$ on $p^{-1}(U)$ such that $\OO\oplus\cM_f$ is a tilting bundle, $\rk\cM_f=\delta_x(f)$,
+and $\cM_f$ has no direct summand isomorphic to $\OO$. Moreover $f$ is linear type at $x$ iff
+$\OO\oplus\OO(1)$ is a tilting bundle near $\Yn_x$.
+\end{enumerate}
+\end{mainthm}
+
+Part (2) contains \B{Thm.~10.9} ($\delta=1\Rightarrow$ linear type at rational surface points) with a
+different proof, and extends it beyond surfaces.
+
+\begin{definition}
+In the situation of Theorem~\ref{main:A} with $x$ isolated in the indeterminacy locus, $f$ is \emph{quasi-linear type} (QLT) at $x$ if
+$(\Yn_x)_{\mathrm{red}}$ is irreducible and $\OO_{\Yn}(1)$ has degree one on it. Its \emph{rank} is the
+multiplicity of $\Yn_x$ along $(\Yn_x)_{\mathrm{red}}$.
+\end{definition}
+The reduced fibre of a QLT map is mapped by $q$ isomorphically onto a line in $\PP^n$. Linear type
+is the same as QLT of rank one.
+
+\begin{mainthm}[Thm.~\ref{thm:QLT}, \ref{thm:factor}]\label{main:B}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $f$ is QLT at $x$ in this setting, then $\cM_f$ is indecomposable near $\Yn_x$, and $\rk\cM_f=\delta_x(f)$ is
+the rank of $f$.
+\item Let $X$ be a smooth surface and $f$ a map whose only indeterminacy point near $x$ is $x$. Let
+$E_1,\dots,E_s$ be the irreducible components of $\Yn_x$ and $a_i=\deg\OO_{\Yn}(1)|_{E_i}$. There are
+QLT maps $f_1,\dots,f_s$, unique up to isomorphism of normalised polarised graphs, such that $f$ and
+$f_1^{\otimes a_1}\otimes\dots\otimes f_s^{\otimes a_s}$ have the same normalised polarised graph, and
+near $\Yn_x$
+\[
+\cM_f\cong\bigoplus_{i=1}^s\bigl(g_i^*\cM_{f_i}\bigr)^{\oplus a_i},\qquad\rk\cM_{f_i}=\ord_{E_i}(\m_x),
+\]
+where $g_i$ is the natural morphism from $\Yn$ to the normalised graph of $f_i$. The bundles $g_i^*\cM_{f_i}$ for distinct $i$ are indecomposable and pairwise non-isomorphic.
+\end{enumerate}
+\end{mainthm}
+Part (2) realises Zariski's unique factorisation of complete ideals into simple complete ideals.
+On a smooth surface $f$ is QLT precisely when the integral closure of its primitive base ideal is simple.
+
+For two such maps let $\sHomst(\cM_f,\cM_g)$ be the quotient of $p_*\sHom(\cM_f,\cM_g)$ by the maps
+that factor through a free sheaf (Definition~\ref{def:stable}). It is a coherent sheaf supported at
+$x$.
+
+\begin{mainthm}[Thm.~\ref{thm:D}, \ref{thm:E}, Cor.~\ref{cor:polar}, \ref{cor:cartan}]\label{main:C}
+Let $X$ be a smooth surface and $f,g$ maps whose only indeterminacy point near $x$ is $x$, with
+primitive base ideals $\fa,\fb\subseteq\OO_X$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $R^1p_*\OO_{\Yn}(-1)\cong\sExt^2_{\OO_X}\bigl(\OO_X/\cJ(\fa),\OO_X\bigr)$, the local dual of
+$\OO_X/\cJ(\fa)$, where $\cJ(\fa)$ is the multiplier ideal. Hence $f$ is linear type at $x$ iff
+$\cJ(\fa)=\OO_X$ near $x$ iff $\lambda_x(f)>1$.
+\item $\len\sHomst(\cM_f,\cM_g)=e(\fa\,|\,\fb)=(f^*H\cdot g^*H')_x$, the mixed multiplicity, where
+$H,H'$ are general hyperplanes.
+\item The contraction algebra $\Acon(f)=\sHomst(\cM_f,\cM_f)$ is a finite-dimensional $k$-algebra of
+dimension $e(\fa)$. It is Morita equivalent to an algebra with one primitive idempotent for each
+component of $\Yn_x$ and Cartan matrix $G^{-1}$, where $G=(-E_i\cdot E_j)$ is the intersection matrix
+of the reduced components of $\Yn_x$ with Mumford's intersection pairing.
+\item Write $\cN_f=R^1p_*\OO_{\Yn}(-1)$ on the normalised graph of $f$, and
+similarly for $g$ and their Segre product. Then
+\[
+ \len\cN_{f\otimes g}-\len\cN_f-\len\cN_g
+ =\len\sHomst(\cM_f,\cM_g).
+\]
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Thm.~\ref{thm:duval}, Cor.~\ref{cor:minuscule}]\label{main:D}
+Let $x\in X$ be a Du Val surface germ, with highest root $\ha=\sum n_j\alpha_j$ in Bourbaki's
+notation. For every rational map $f$ singular at $x$,
+\[
+\delta_x(f)\,\lambda_x(f)\le\frac{2}{\max_jn_j}\;=\;2,\ 1,\ \tfrac23,\ \tfrac12,\ \tfrac13
+\quad\text{for types }A,\ D,\ E_6,\ E_7,\ E_8,
+\]
+with equality for the maximal ideal map. A map resolved on the minimal resolution is linear type iff
+its weight is minuscule, and QLT iff its weight is a fundamental weight $\varpi_i$. The rank is then
+$n_i$.
+\end{mainthm}
+This sharpens \B{Thm.~8.2} on Du Val germs and gives a root-theoretic proof of \B{Cor.~10.13}.
+
+\begin{mainthm}[Thm.~\ref{thm:goto}, \ref{thm:thresholds}, Prop.~\ref{prop:tiltd}, Thm.~\ref{thm:koszul}]\label{main:E}
+Let $x\in X$ be a normal Cohen--Macaulay germ of dimension $d\ge2$ and $f$ a map with $x$ an isolated
+point of indeterminacy and $f^*H$ Cartier at $x$. Let $\fa$ be its base ideal.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $f$ is linear type at $x$ iff $X$ is smooth at $x$ and $\fa_x=(z_1,\dots,z_{d-1},z_d^m)$ for a
+regular system of parameters $z_1,\dots,z_d$ of $\OO_{X,x}$.
+\item When $X$ is smooth at $x$, linear type is equivalent to each of the three conditions
+$\lambda_x(f)>d-1$, $\lambda^1_x(f)=d-1$ and $\cJ(\fa^{d-1})=\OO_X$ near $x$.
+\item The map is linear type iff $\bigoplus_{j=0}^{d-1}\OO_{\Yn}(j)$ is tilting near the fibre.
+In that case the graph is normal there and $R^{d-1}p_*\OO_{\Yn}(-d)\cong\OO_X/\fa$.
+\end{enumerate}
+\end{mainthm}
+This treats the isolated Cartier case of \B{Question~11.2} on normal Cohen--Macaulay germs.
+
+The final result returns to factorisation. Call a singular map class
+\emph{elementary} if it cannot be written as a Segre product of two
+singular classes. On smooth surfaces this agrees with QLT.
+
+\begin{mainthm}[\S\ref{sec:higherfactor}]\label{main:F}
+Let $x\in X$ be a normal germ and $f$ a rational map to projective space.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The factorisations of $[f]$ correspond to tensor decompositions of
+$\OO_{\Yn}(1)$ into relatively generated line bundles, and equivalently
+to factorisations of the complete coordinate ideal up to principal
+rescaling, with product $I*J=\overline{IJ}$. Every class factors into
+elementary classes.
+\item On a smooth germ, each class has only finitely many factorisations
+up to equivalence and permutation of the nonidentity factors.
+\item At the origin of $\A^d$, $d\ge3$, there is a class with isolated
+base point whose $m$-th Segre power has exactly $m+1$ elementary
+factorisations, one of each length $2m,\ldots,3m$, for every $m\ge1$.
+\item On this same germ, among maps with isolated base point,
+the number of irreducible fibre components of an elementary class is
+unbounded. The ratio of the longest to the shortest elementary
+factorisation length is also unbounded.
+\end{enumerate}
+\end{mainthm}
+
+For the ideal theory we use the framework of Emmy Lewis \cite{Lewis}.
+The starting identity in dimension three is Huneke's example recorded
+by Lipman \cite[Eq.~(0.1)]{LipC}. On the common graph the five elementary
+classes satisfy a single relation. Counting its substitutions gives (3). For (4) we blow up a grid of points on the
+first exceptional space and compare the grid with its subdivisions.
+
+\section{Notation, setting and cohomological lemmas}\label{sec:setting}
+
+\subsection{Notation and conventions}\label{ss:notation}
+We follow \cite{Har}, \cite{KM}, \cite{Laz} and \cite{B}.
+\begin{itemize}[leftmargin=1.3em]
+\item A \emph{variety} is an integral separated scheme of finite type over $k$. For a closed point $x$
+of a scheme $X$ we write $\OO_{X,x}$ for the local ring, $\m_x$ for its maximal ideal (and for the
+ideal sheaf of $x$), and $k(x)=k$. For a coherent sheaf $\cF$ on $X$, $\cF_x$ is the stalk and
+$\cF\otimes k(x)$ the fibre.
+\item Coherent sheaves, line bundles and vector bundles (locally free sheaves) are denoted by
+calligraphic letters $\cF,\cL,\cM,\dots$, and ideal sheaves by $\fa,\fb,\fq,\dots$. The symbol $\cJ(\fa^c)$ is the
+multiplier ideal \cite{Laz}. Sheaf-$\mathrm{Hom}$ and sheaf-$\mathrm{Ext}$ are $\sHom$, $\sExt$, and
+$\cF^\vee=\sHom(\cF,\OO)$.
+\item For a morphism $p\colon Y\to X$ and $x\in X$, $Y_x:=Y\times_X\Spec k(x)$ is the
+scheme-theoretic fibre, so $\OO_{Y_x}=\OO_Y/\m_x\OO_Y$. For a sheaf $\cF$ on $Y$ we write
+$\cF|_{Y_x}=\cF\otimes\OO_{Y_x}$.
+\item For a line bundle $\cL$ and $s\in H^0(Y,\cL)$, $(s=0)$ is the zero scheme of $s$. A \emph{linear
+system} on $\cL$ is a finite-dimensional subspace $V\subseteq H^0(Y,\cL)$. It is \emph{base point
+free} if its sections generate $\cL$.
+\item $\cL$ is \emph{$p$-globally generated} if $p^*p_*\cL\to\cL$ is surjective. It is
+\emph{$p$-ample} if it is ample on $p^{-1}(U)$ for affine open $U\subseteq X$.
+\item For an integral normal base $X$, a map is \emph{singular at $x$} if it does
+not extend to a morphism on a neighbourhood of $x$. Two maps are equivalent at $x$
+when their normalised graphs are isomorphic over a neighbourhood of $x$ with their
+tautological line bundles identified. This does not prescribe an isomorphism of their targets.
+\item $\len$ is the length of a coherent sheaf with finite support (or of a module of finite length).
+\item \emph{Local statements.} All statements are local at $x$ on $X$. Thus ``near $x$'' means on some open
+neighbourhood of $x$, and ``near $Y_x$'' means on $p^{-1}(U)$ for some open neighbourhood $U$ of $x$.
+In proofs we often replace $X$ by an affine open neighbourhood $U=\Spec A$ of $x$. Then
+$R^ip_*\cF$ is the coherent sheaf associated to the $A$-module $H^i(p^{-1}U,\cF)$.
+\end{itemize}
+
+\subsection{Projective morphisms with one-dimensional fibres}
+
+\begin{setting}\label{set:M}
+$X$ is a scheme of finite type over $k$, $x\in X$ a closed point, and $p\colon Y\to X$ a projective
+morphism such that, near $x$:
+\begin{enumerate}[label=\textup{(M\arabic*)}]
+\item every fibre of $p$ has dimension $\le1$, and $\dim Y_x=1$.
+\item $p_*\OO_Y=\OO_X$ and $R^1p_*\OO_Y=0$.
+\item $\cL$ is a $p$-ample line bundle on $Y$ which is $p$-globally generated.
+\end{enumerate}
+The setting is \emph{isolated} if, near $x$, $p$ is an isomorphism over $X\setminus\{x\}$.
+\end{setting}
+
+\paragraph{Degree.} For a one-dimensional projective $k$-scheme $Z$ and a line bundle $\cL$ on $Z$,
+$\deg\cL:=\chi(Z,\cL)-\chi(Z,\OO_Z)$. It is additive in $\cL$, and
+$\deg\cL=\sum_ia_i\deg(\cL|_{E_i})$ where the $E_i$ are the one-dimensional irreducible components of
+$Z$ and $a_i$ is the length of $\OO_Z$ at the generic point of $E_i$ \cite[Tag 0AYQ]{Stacks}. In
+Setting~\ref{set:M} we put $\delta:=\deg(\cL|_{Y_x})$. It is $\ge1$ because $\cL$ is ample on $Y_x$.
+
+\subsection{Rational maps}
+Let $X$ be a normal variety, $f\colon X\ratmap\PP^n$ a rational map and $x\in X$ a closed point. As in
+\B{\S3, \S5}, $p\colon\Yn\to X$ and $q\colon\Yn\to\PP^n$ denote the normalised graph,
+$\OO_{\Yn}(1)=q^*\OO_{\PP^n}(1)$, and $\delta_x(f)=\deg\bigl(\OO_{\Yn}(1)|_{\Yn_x}\bigr)$. The morphism
+$(p,q)\colon\Yn\to X\times\PP^n$ is finite, so $\OO_{\Yn}(1)$ is $p$-ample. It is globally generated,
+and $p_*\OO_{\Yn}=\OO_X$ as $X$ is normal.
+
+For a fibre of positive dimension $l$ we take the degree with respect to the top-dimensional
+cycle, $\delta_x(f)=c_1(\OO_{\Yn}(1))^l\cdot[\Yn_x]_l$.
+If $X$ is klt and $f^*H$ is $\Q$-Cartier, take a log resolution $\phi\colon W\to X$
+dominating $\Yn$ with induced map $h$ to the target. For a general hyperplane $H$
+write $F=\phi^*f^*H-h^*H$. Birkar's generalised log discrepancies at parameter $t$
+on this model are $1+\ord_E(K_{W/X})-t\ord_E(F)$ \B{\S6.1}.
+The threshold $\lambda_x(f)$ is the largest $t$ for which they are nonnegative near
+$x$. For $\lambda_x^1(f)$ the required lower bound is one. We use the latter only
+on a smooth base with isolated indeterminacy. The invariant $\theta_x(f)$
+concerns discrepancies on the graph itself, with the conventions of \B{\S7}.
+
+\begin{lemma}\label{lem:instance}
+Assume $\dim\Yn_x=1$ and
+\begin{equation*}\tag{$\dagger$}\label{dagger}
+R^1p_*\OO_{\Yn}=0\quad\text{near }x.
+\end{equation*}
+Then $(p\colon\Yn\to X,\ \cL=\OO_{\Yn}(1))$ is an instance of Setting~\ref{set:M}. It is isolated iff
+$x$ is an isolated point of the indeterminacy locus of $f$.
+\end{lemma}
+\begin{proof}
+The set of points of $\Yn$ at which the fibre dimension is $\ge2$ is closed, and $p$ is proper, so its
+image is closed and misses $x$. The rest was noted above.
+\end{proof}
+
+\begin{lemma}\label{lem:rational}
+Let $X$ be a normal surface and $x\in X$ a rational singularity or a smooth point. Then
+\eqref{dagger} holds for every $f$, and $\Yn$ has rational singularities near $\Yn_x$. If $f$ is not
+regular at $x$ then $\dim\Yn_x=1$.
+\end{lemma}
+\begin{proof}
+Shrink $X$ so that it has rational singularities. Let $h\colon W\to\Yn$ be a resolution and
+$\phi=p\circ h$. Then $R^1\phi_*\OO_W=0$, $h_*\OO_W=\OO_{\Yn}$, and the Leray spectral sequence gives
+\[
+0\to R^1p_*\OO_{\Yn}\to R^1\phi_*\OO_W\to p_*R^1h_*\OO_W\to R^2p_*\OO_{\Yn}.
+\]
+So $R^1p_*\OO_{\Yn}=0$. The last term vanishes since the fibres of $p$ have dimension $\le1$, so
+$p_*R^1h_*\OO_W=0$. As $R^1h_*\OO_W$ has finite support, it is zero. If $p^{-1}(x)$ were finite, $p$
+would be finite and birational onto a normal variety near $x$, hence an isomorphism, and $f$ would be
+regular at $x$.
+\end{proof}
+
+In dimension three, at a point of indeterminacy, $\dim\Yn_x=1$ and \eqref{dagger} hold for instance when $p$ is a small
+modification with $Rp_*\OO_{\Yn}=\OO_X$ (\S\ref{sec:threefolds}).
+
+\subsection{Cohomology and general sections}
+
+\begin{lemma}\label{lem:H1}
+Let $p\colon Y\to X$ be a projective morphism of Noetherian schemes all of whose fibres have dimension
+$\le1$, and $\cF$ a coherent sheaf on $Y$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $R^ip_*\cF=0$ for $i\ge2$. Hence $R^1p_*$ is right exact on coherent sheaves.
+\item For every ideal sheaf $\fa\subseteq\OO_X$:
+$\;R^1p_*\cF\otimes\OO_X/\fa\cong R^1p_*(\cF/\fa\cF)$. In particular, for a closed point $x$,
+$\bigl(R^1p_*\cF\bigr)\otimes k(x)\cong H^1(Y_x,\cF|_{Y_x})$.
+\item If $R^1p_*\OO_Y=0$ and $p^*p_*\cF\to\cF$ is surjective, then $R^1p_*\cF=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All statements are local on $X$, so let $X=\Spec A$ be affine. Then $R^ip_*\cF$ corresponds to
+$H^i(Y,\cF)$. For (i), the theorem on formal functions \cite[III, Thm.~11.1]{Har} identifies
+the completions of the higher direct images with limits of cohomology on thickenings of
+the fibres. Each thickening has dimension at most one, so these completions vanish for
+$i\ge2$. Coherence and faithful flatness of local completion give the assertion. (ii) Let $\fa=(a_1,\dots,a_s)$. The map
+$\cF^{\oplus s}\to\cF$, $(t_j)\mapsto\sum a_jt_j$, has image $\fa\cF$ and a kernel $\cK$. Since
+$H^2(\cK)=0$, $H^1(\cF)^{\oplus s}\to H^1(\fa\cF)$ is surjective. Since $H^2(\fa\cF)=0$, the sequence
+$H^1(\fa\cF)\to H^1(\cF)\to H^1(\cF/\fa\cF)\to0$ is exact, and the image of its first map is
+$\fa H^1(\cF)$. For the last statement take $\fa=\m_x$. Then $\cF/\m_x\cF=\cF|_{Y_x}$ is supported on
+$Y_x$. (iii) Choose a surjection $\OO_Y^{\oplus s}\to\cF$ with kernel $\cK$. Then
+$0=H^1(\OO_Y)^{\oplus s}\to H^1(\cF)\to H^2(\cK)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:fibre}
+In Setting~\ref{set:M}: $H^0(Y_x,\OO_{Y_x})=k$, $H^1(Y_x,\OO_{Y_x})=0$ and $\chi(\OO_{Y_x})=1$. In
+particular $Y_x$ is connected.
+\end{lemma}
+\begin{proof}
+Let $X=\Spec A$ be an affine neighbourhood of $x$ on which (M1)--(M3) hold, and $\m\subset A$ the
+maximal ideal of $x$. The ideal sheaf $\m\OO_Y$ is a quotient of $\m\otimes_A\OO_Y$, so it is globally
+generated and $H^1(Y,\m\OO_Y)=0$ by Lemma~\ref{lem:H1}(iii). From
+$0\to\m\OO_Y\to\OO_Y\to\OO_{Y_x}\to0$ we get $H^0(\OO_{Y_x})=A/H^0(Y,\m\OO_Y)$. Here
+$\m\subseteq H^0(Y,\m\OO_Y)\subsetneq A$, the latter because $1\in H^0(\m\OO_Y)$ would give
+$Y_x=\emptyset$. So $H^0(\OO_{Y_x})=A/\m=k$. Finally $H^1(\OO_{Y_x})=0$ by Lemma~\ref{lem:H1}(ii).
+\end{proof}
+
+\begin{lemma}\label{lem:section}
+Let $Z$ be a one-dimensional projective $k$-scheme, $\cL$ a line bundle on $Z$ and
+$V\subseteq H^0(Z,\cL)$ a base point free linear system. A general $s\in V$ is a nonzerodivisor on
+$\OO_Z$, and then
+\[
+0\to\cL^{-1}\xrightarrow{\ s\ }\OO_Z\to\OO_{(s=0)}\to0,\qquad\len\OO_{(s=0)}=\deg\cL,
+\]
+is exact and $(s=0)$ is a finite scheme. Moreover $s$ can be chosen not to vanish at any given finite
+set of points.
+\end{lemma}
+\begin{proof}
+For each associated point $P$ of $Z$ (and each given point) the sections of $V$ vanishing at $P$ form a
+proper subspace, since $V$ is base point free. As $k$ is infinite a general $s$ avoids all of them.
+Locally $s$ is then a function in no associated prime, i.e. a nonzerodivisor. Its cokernel has finite
+support since $s$ does not vanish at the generic points of the one-dimensional components. Tensoring
+the sequence with $\cL$ gives $\len\OO_{(s=0)}=\chi(\cL)-\chi(\OO_Z)=\deg\cL$.
+\end{proof}
+
+\section{Fibre degree and the tilting bundle}\label{sec:tilting}
+
+\subsection{The sheaf \texorpdfstring{$R^1p_*\cL^{-1}$}{R1p*L-1}}
+
+\begin{theorem}[Fibre degree]\label{thm:A}
+In Setting~\ref{set:M}, put $C=Y_x$, $L=\cL|_C$, and write the associated cycle as
+$[C]=\sum_{i=1}^s m_i[C_i]$, with $d_i=\deg(L|_{C_i})$. Then each $C_i\simeq\PP^1$ and
+\[
+ \dim_k\bigl((R^1p_*\cL^{-1})\otimes k(x)\bigr)
+ =h^1(C,L^{-1})=\delta-1=\sum_{i=1}^s m_i d_i-1.
+\]
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:H1}(ii) gives the base change isomorphism. By Lemma~\ref{lem:fibre},
+$H^0(C,\OO_C)=k$ and $H^1(C,\OO_C)=0$. Every closed subcurve has vanishing
+$H^1$ of its structure sheaf, since the kernel of restriction has no $H^2$.
+In particular each integral component has arithmetic genus zero, so it is a smooth
+rational curve. Indeed, normalisation expresses its arithmetic genus as the sum of
+the genus of its normalisation and the length of the normalisation quotient.
+
+\emph{One projective line.} On $C_i$ we have $L|_{C_i}=\OO_{\PP^1}(d_i)$ with $d_i>0$.
+Thus $h^0(\OO_{\PP^1}(-d_i))=0$ and $h^1(\OO_{\PP^1}(-d_i))=d_i-1$.
+
+\emph{The reduced union.} Put $C_0=C_{\rm red}$. Its normalisation sequence is
+\[
+ 0\longrightarrow\OO_{C_0}\longrightarrow
+ \bigoplus_i\OO_{C_i}\longrightarrow Q\longrightarrow0 ,
+\]
+where the component sheaves are pushed forward to $C_0$. Since $C_0$ is connected
+and reduced and $H^1(\OO_{C_0})=0$, the finite sheaf $Q$ has length $s-1$.
+Tensoring by $L^{-1}|_{C_0}$ and using the single-line calculation gives
+\[
+ h^1(C_0,L^{-1}|_{C_0})=
+ \underbrace{\sum_i(d_i-1)}_{\text{components}}+
+ \underbrace{(s-1)}_{\text{gluing}}=\sum_i d_i-1 .
+\]
+This proves the assertion for a reduced fibre, without assuming that all intersections are nodes.
+
+\emph{The scheme-theoretic fibre.} Choose a general section of $L$ as in
+Lemma~\ref{lem:section}. Its zero scheme $D$ has length $\delta=\sum_i m_id_i>0$.
+The sequence $0\to L^{-1}\to\OO_C\to\OO_D\to0$ gives
+\[
+ 0\longrightarrow k\xrightarrow{1\mapsto1}H^0(D,\OO_D)
+ \longrightarrow H^1(C,L^{-1})\longrightarrow0,
+\]
+because the restriction of constants to the nonempty $D$ is injective.
+Hence $h^1(C,L^{-1})=\delta-1$. Comparing with the reduced calculation gives
+\[
+ h^1(C,L^{-1})=
+ \underbrace{\sum_i(d_i-1)}_{\text{components}}+
+ \underbrace{(s-1)}_{\text{gluing}}+
+ \underbrace{\sum_i(m_i-1)d_i}_{\text{multiplicities}}.
+\]
+\end{proof}
+
+\begin{remark}
+Two reduced lines of degree one contribute zero separately and one after gluing.
+For $(x^2:y^3)$ there is only one reduced line of degree one, but it occurs with
+multiplicity two (Example~\ref{ex:table}). Here the same value $h^1=1$ comes entirely
+from the nonreduced structure.
+\end{remark}
+
+\begin{theorem}\label{thm:delta1}
+In Setting~\ref{set:M} the following are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $(Y_x,\cL|_{Y_x})\cong(\PP^1,\OO_{\PP^1}(1))$.
+\item $\delta=1$.
+\item $\bigl(R^1p_*\cL^{-1}\bigr)_x=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$(2)\Leftrightarrow(3)$: Theorem~\ref{thm:A} and Nakayama's lemma. $(1)\Rightarrow(2)$ is clear.
+
+$(2)\Rightarrow(1)$. The equality $\sum_i m_id_i=1$ forces $s=m_1=d_1=1$.
+The kernel of $\OO_{Y_x}\to\OO_{(Y_x)_{\rm red}}$ now has finite support.
+It has no global sections since restriction sends $1$ to $1$ and $H^0(\OO_{Y_x})=k$,
+so the kernel vanishes. Theorem~\ref{thm:A} identifies the reduced curve and its polarisation.
+\end{proof}
+
+\begin{corollary}\label{cor:lt}
+Let $X$ be a normal variety, $f\colon X\ratmap\PP^n$ and $x\in X$, with $\dim\Yn_x=1$ and
+\eqref{dagger}. Then
+\[
+f\text{ is linear type at }x\iff\delta_x(f)=1\iff\bigl(R^1p_*\OO_{\Yn}(-1)\bigr)_x=0,
+\]
+and in general $\bigl(R^1p_*\OO_{\Yn}(-1)\bigr)_x$ is generated by $\delta_x(f)-1$ elements and no
+fewer.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:instance} and Theorems~\ref{thm:A}, \ref{thm:delta1}. If
+$(\Yn_x,\OO_{\Yn}(1)|_{\Yn_x})\cong(\PP^1,\OO(1))$, then $q|_{\Yn_x}$ is given by a base point free
+linear system on $\OO_{\PP^1}(1)$, necessarily the complete one, so it is a linear embedding.
+\end{proof}
+
+\begin{remark}\label{rem:109}
+For a rational surface germ this recovers \B{Thm.~10.9}. The proof here does not use Lipman's
+results on divisorial ideals. Without \eqref{dagger} the first equality of Theorem~\ref{thm:A} still
+holds but the second fails: for the cone over an elliptic curve and $f=(x:z)$ \B{Ex.~5.8},
+$\Yn_x=E$ is the elliptic curve, $\delta=2$ and $h^1(E,\OO_{\Yn}(-1)|_E)=2$.
+\end{remark}
+
+\subsection{The bundle \texorpdfstring{$\cM$}{M}}
+
+Assume from now on that Setting~\ref{set:M} is \emph{isolated}. Then $\cN:=R^1p_*\cL^{-1}$ is a
+coherent sheaf supported at $x$, so $\Gamma(U,\cN)=\cN_x$ for every open $U\ni x$, and $\cN_x$ is an
+$\OO_{X,x}$-module of finite length generated by $\delta-1$ elements and no fewer.
+
+\paragraph{Construction (Van den Bergh \cite[\S3]{VdB}).} Choose an affine open neighbourhood
+$U=\Spec A$ of $x$ on which (M1)--(M3) hold, and put $Y_U=p^{-1}(U)$, $r:=\delta$. Then
+\[
+\Ext^1_{Y_U}(\cL,\OO_{Y_U})=H^1(Y_U,\cL^{-1})=\Gamma(U,\cN)=\cN_x .
+\]
+Choose generators $e_1,\dots,e_{r-1}$ of the $A$-module $\cN_x$. They define an extension
+\begin{equation}\label{eq:M}
+0\to\OO_{Y_U}^{\oplus(r-1)}\to\cM\to\cL\to0
+\end{equation}
+whose connecting map
+$c\colon A^{r-1}=\Hom(\OO_{Y_U}^{\oplus(r-1)},\OO_{Y_U})\to\Ext^1(\cL,\OO_{Y_U})=\cN_x$ sends the
+$j$-th basis vector to $e_j$. For a rational map $f$ we write $\cM_f$ and $\cN_f$.
+
+\begin{lemma}\label{lem:unique}
+Let $0\to\OO_{Y_U}^{\oplus a}\to\cM'\to\cL\to0$ be an extension with
+$\Ext^1_{Y_U}(\cM',\OO_{Y_U})=0$. Then $a\ge\delta-1$, and if $a=\delta-1$ then $\cM'\cong\cM$ near
+$Y_x$. In particular $\cM$ is independent of the choices, up to isomorphism near $Y_x$.
+\end{lemma}
+\begin{proof}
+Applying $\Hom(-,\OO_{Y_U})$ gives an exact sequence $A^a\xrightarrow{c'}\cN_x\to\Ext^1(\cM',\OO)=0$, so
+$c'$ is surjective and $a\ge\delta-1$. If $a=\delta-1$, lift $c'$ through $c$: $c'=c\circ\alpha$ with
+$\alpha\in\End_A(A^a)$. Both maps become isomorphisms after $\otimes k(x)$, so $\det\alpha\notin\m_x$
+and $\alpha$ is invertible near $x$. Under $\Ext^1(\cL,\OO^{\oplus a})=\Hom_A(A^a,\cN_x)$ the two
+extensions correspond to $c$ and $c\alpha$. They differ by an automorphism of $\OO^{\oplus a}$, so
+$\cM'\cong\cM$.
+\end{proof}
+
+\begin{lemma}\label{lem:nofree}
+$\cM$ is globally generated over $U$, $\det\cM\cong\cL$, and $\cM$ has no direct summand isomorphic to
+$\OO_Y$ near $Y_x$.
+\end{lemma}
+\begin{proof}
+Since $H^1(Y_U,\OO^{\oplus(r-1)})=0$, sections of $\cL$ lift to $\cM$, so $\cM$ is globally generated,
+and $\det\cM\cong\cL$ by \eqref{eq:M}. Suppose $\cM\cong\cM'\oplus\OO$ near $Y_x$. Then $\cM'$ is
+globally generated of rank $r-1$, $\det\cM'\cong\cL$ and $\Ext^1(\cM',\OO)=0$. If $r=1$ this says
+$\cL\cong\OO$ near $Y_x$, contradicting $\delta\ge1$. For $r=2$, $\cM^\prime=\cL$ would contradict Lemma~\ref{lem:unique} with $a=0$. If $r>2$, take $r-2$ general sections of
+$\cM'$ from a finite-dimensional space $V$ of sections generating $\cM'$. For a point $y\in Y_x$ the
+tuples in $V^{r-2}$ which are linearly dependent at $y$ form a closed subset of codimension $2$. As
+$\dim Y_x=1$, a general tuple is independent at every point of $Y_x$, hence near $Y_x$. This gives
+$0\to\OO^{\oplus(r-2)}\to\cM'\to\det\cM'=\cL\to0$, and Lemma~\ref{lem:unique} gives $r-2\ge r-1$, a
+contradiction.
+\end{proof}
+
+\begin{definition}
+Let $p\colon Y\to X$ be a projective morphism. A vector bundle $\cT$ on $Y$ is a \emph{tilting bundle
+over $X$} if $R^ip_*\sEnd(\cT)=0$ for $i>0$ and, for every affine open $U\subseteq X$, $\cT|_{p^{-1}U}$
+generates $\Dqc(p^{-1}U)$ as a localising subcategory (equivalently, is a compact generator). With $\cA:=p_*\sEnd(\cT)$, a coherent sheaf of $\OO_X$-algebras,
+\[
+Rp_*R\sHom(\cT,-)\colon\Db(\coh Y)\xrightarrow{\ \sim\ }\Db(\coh\cA)
+\]
+is an equivalence on each such affine neighbourhood by \cite[Thm.~7.6]{HVdB}.
+We use right modules over endomorphism algebras, with multiplication given by composition.
+\end{definition}
+
+\begin{theorem}\label{thm:B}
+In an isolated Setting~\ref{set:M}, there is an open neighbourhood $U$ of $x$ such that
+$\cT:=\OO_Y\oplus\cM$ is a tilting bundle on $p^{-1}(U)$ over $U$, and $\rk\cM=\delta$. In
+particular, for a rational map $f$ with $x$ an isolated point of indeterminacy, $\dim\Yn_x=1$ and
+\eqref{dagger}, near $x$
+\[
+\Db(\coh\Yn)\simeq\Db(\coh\cA_f),\qquad\cA_f:=p_*\sEnd(\OO_{\Yn}\oplus\cM_f),\qquad\rk\cM_f=\delta_x(f).
+\]
+\end{theorem}
+\begin{proof}
+$\rk\cM=r=\delta$ by construction. Replace $X$ by $U=\Spec A$ as in the construction. Then
+$R^ip_*\sEnd(\cT)$ corresponds to $\Ext^i_Y(\cT,\cT)$. For vector bundles
+$\Ext^i(\cE,\cE')=H^i(\cE^\vee\otimes\cE')$, which vanishes for $i\ge2$. We use
+$H^1(\OO_Y)=0=H^1(\cL)$ (Lemma~\ref{lem:H1}(iii)).
+\begin{itemize}[leftmargin=1.3em]
+\item $\Ext^1(\OO,\cM)=H^1(\cM)$ lies between $H^1(\OO)^{\oplus(r-1)}$ and $H^1(\cL)$ in \eqref{eq:M}, so
+it is zero.
+\item $\Ext^1(\cM,\OO)$: applying $\Hom(-,\OO)$ to \eqref{eq:M} gives
+$A^{r-1}\xrightarrow{c}\Ext^1(\cL,\OO)\to\Ext^1(\cM,\OO)\to0$, and $c$ is surjective.
+\item $\Ext^1(\cM,\cL)$ lies between $\Ext^1(\cL,\cL)=H^1(\OO)$ and $\Ext^1(\OO^{\oplus(r-1)},\cL)=H^1(\cL)^{\oplus(r-1)}$.
+\item $\Ext^1(\cM,\cM)$ lies between $\Ext^1(\cM,\OO)^{\oplus(r-1)}$ and $\Ext^1(\cM,\cL)$.
+\end{itemize}
+\emph{Generation.} Choose $s_1,s_2\in H^0(Y,\cL)$ without common zero on $Y_x$ (possible since
+$\dim Y_x=1$ and $\cL$ is globally generated). After shrinking $U$ they have no common zero on $Y$. The
+Koszul complex gives exact sequences $0\to\cL^{j-1}\to(\cL^{j})^{\oplus2}\to\cL^{j+1}\to0$ for all
+$j\in\Z$. The thick subcategory generated by $\OO$ and $\cM$ contains $\cL$ by \eqref{eq:M}, hence all
+$\cL^{j}$, and these generate $\Dqc(Y)$ since $\cL$ is ample \cite[Lemma~3.2.2]{VdB}. The same two sections work over every smaller affine open. We write $\cT_f=\OO_{\Yn}\oplus\cM_f$ for the resulting bundle.
+\end{proof}
+
+\begin{theorem}\label{thm:C}
+In an isolated Setting~\ref{set:M}, the conditions of Theorem~\ref{thm:delta1} are
+equivalent both to $\rk\cM=1$ and to the tilting property of $\OO_Y\oplus\cL$
+over a neighbourhood of $x$. In particular, a rational map $f$ as in
+Theorem~\ref{thm:B} is linear type at $x$ iff $\OO_{\Yn}\oplus\OO_{\Yn}(1)$ is a
+tilting bundle over a neighbourhood of $x$.
+\end{theorem}
+\begin{proof}
+If $\delta=1$ then $\cM=\cL$ and Theorem~\ref{thm:B} applies. Conversely the tilting condition gives
+$R^1p_*\sHom(\cL,\OO)=R^1p_*\cL^{-1}=0$.
+\end{proof}
+
+\begin{remark}[The fundamental cycle]\label{rem:wunram}
+On the minimal resolution $\pi\colon\widetilde X\to X$ of a rational surface singularity
+write $Z_{\rm fun}=\sum_j r_j E_j$ for the least nonzero effective exceptional cycle
+with nonpositive intersection against each $E_j$. Then
+$\m_x\OO_{\widetilde X}=\OO_{\widetilde X}(-Z_{\rm fun})$.
+Indeed, the exceptional part of the divisor of any nonzero function vanishing at $x$
+is such a cycle. Thus $\pi_*\OO(-Z_{\rm fun})=\m_x$, and relative generation follows
+from \cite[Thm.~12.1(ii)]{Li}. If a line bundle $\cL_i$ of degrees $\delta_{ij}$ exists,
+it is generated over $X$ by the same theorem. Its morphism over $X$ contracts the curves
+other than $E_i$. The degree on the closed fibre is $r_i$, the rank obtained for the
+corresponding elementary bundle. For the relation with special Cohen--Macaulay modules
+over complete rational surface singularities see \cite{Wem}.
+\end{remark}
+
+\section{QLT maps and factorisation}\label{sec:QLT}
+
+\subsection{Quasi-linear type}
+
+\begin{definition}\label{def:QLT}
+An isolated Setting~\ref{set:M} is \emph{QLT} if $E:=(Y_x)_{\mathrm{red}}$ is irreducible and
+$\deg(\cL|_E)=1$. Its \emph{rank} $\rho$ is the length of $\OO_{Y_x}$ at the generic point of $E$. A
+rational map $f$ with $x$ an isolated point of indeterminacy, $\dim\Yn_x=1$ and \eqref{dagger}, is
+\emph{QLT at $x$} if $(\Yn,\OO_{\Yn}(1))$ is. When $E$ is a divisor on $\Yn$,
+normality makes its generic local ring a DVR, and $\rho=\ord_E(\m_x)$.
+For a small contraction we use the generic length definition.
+\end{definition}
+
+\begin{theorem}\label{thm:QLT}
+Assume an isolated Setting~\ref{set:M} is QLT. Then
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $E\cong\PP^1$ and $\cL|_E\cong\OO_{\PP^1}(1)$. For a rational map, $q$ maps $E$ isomorphically
+onto a line in $\PP^n$.
+\item $\delta=\rho=\rk\cM$.
+\item $\cM$ is indecomposable as a germ along $Y_x$.
+\end{enumerate}
+In particular $\delta=1$ exactly when the QLT rank is one.
+\end{theorem}
+\begin{proof}
+(1) $E$ is an integral curve and $H^1(\OO_E)$ is a quotient of $H^1(\OO_{Y_x})=0$
+(Lemma~\ref{lem:fibre}), so $E\cong\PP^1$, and $\cL|_E$ has degree one. (2)
+$\delta=\rho\cdot\deg(\cL|_E)=\rho$, and $\rk\cM=\delta$ by Theorem~\ref{thm:B}.
+
+(3) Suppose $\cM=\cM_1\oplus\cM_2$ near $Y_x$ with both summands non-zero. Both are globally
+generated (Lemma~\ref{lem:nofree}), hence so are $\det\cM_1$ and $\det\cM_2$, whose degrees on $E$ are
+$\ge0$ and add up to $\deg(\cL|_E)=1$. Say $\deg(\det\cM_1|_E)=0$. Choose $a=\rk\cM_1$ global sections forming a basis at one point of $E$.
+Their wedge restricts to a nonzero section of a degree-zero line bundle on $\PP^1$,
+hence is nowhere zero on $E$. By Nakayama it generates the determinant also on $Y_x$,
+and by properness it does so over a neighbourhood of $x$. These sections trivialise
+$\cM_1$ there, contradicting Lemma~\ref{lem:nofree}.
+
+The last assertion follows from (2). For $\delta=1$ we also have
+$(Y_x,\cL|_{Y_x})\cong(\PP^1,\OO(1))$ by Theorem~\ref{thm:delta1}.
+\end{proof}
+
+\begin{example}\label{ex:toric}
+Let $X=X_\sigma$ be an affine toric surface, $w\in\mathrm{Int}(\sigma)\cap N$ primitive and
+$\alpha\colon N\to N/\Z w\cong\Z$ the quotient.
+Here $\mu_\sigma(w)=\min\{\langle u,w\rangle:0\ne u\in\sigma^\vee\cap N^\vee\}$. By \B{Thm.~5.5} the induced map has fibre cycle $[\Yn_x]=\mu_\sigma(w)[D_w]$
+with $\deg\OO_{\Yn}(1)|_{D_w}=1$, so it is QLT of rank $\mu_\sigma(w)$. In \B{Ex.~10.6} the rank is
+$2$. The maps $(x^2:y^2)$ and $(x^2:xy:y^2)$ on $\A^2$ are \emph{not} QLT: the reduced fibre is $\PP^1$ and $\OO_{\Yn}(1)$ has degree two on it.
+\end{example}
+
+\subsection{Additivity}
+Let $X$ be a normal surface, $x\in X$ a rational singularity or a smooth point, and
+$f_i\colon X\ratmap\PP^{n_i}$ ($i=1,2$) maps with $x$ as their only indeterminacy point near $x$. Their
+\emph{product} $f_1\otimes f_2$ is the product map to $\PP^{n_1}\times\PP^{n_2}$ followed by
+the Segre embedding into $\PP^N$. If $X$ is smooth and $\fa_1,\fa_2$ are the primitive base ideals, the base ideal
+of $f_1\otimes f_2$ is $\fa_1\fa_2$. Let $Y,Y_1,Y_2$ be the normalised graphs of $f_1\otimes f_2$,
+$f_1$, $f_2$, with polarisations $\cL,\cL_1,\cL_2$. As the Segre map is a closed embedding, $Y$ is the
+normalisation of the closure of the graph of $(f_1,f_2)$. The projections give birational morphisms
+$g_i\colon Y\to Y_i$ over $X$, and $\cL\cong g_1^*\cL_1\otimes g_2^*\cL_2$.
+
+\begin{proposition}[Additivity]\label{prop:additive}
+$\delta_x(f_1\otimes f_2)=\delta_x(f_1)+\delta_x(f_2)$, and
+$\cM_{f_1\otimes f_2}\cong g_1^*\cM_{f_1}\oplus g_2^*\cM_{f_2}$ near $Y_x$.
+\end{proposition}
+\begin{proof}
+Replace $X$ by an affine neighbourhood of $x$. Write $\cL_i'=g_i^*\cL_i$, $\cM_i'=g_i^*\cM_{f_i}$ and
+$r_i=\delta_x(f_i)$. Note $Y_x=g_i^{-1}\bigl((Y_i)_x\bigr)$ scheme-theoretically.
+
+\emph{Step 1.} $Y$ and $Y_i$ have rational singularities (Lemma~\ref{lem:rational}). Taking a
+resolution of $Y$ shows $Rg_{i*}\OO_Y=\OO_{Y_i}$. So $H^j(Y,g_i^*\cE)=H^j(Y_i,\cE)$ for vector bundles
+$\cE$ on $Y_i$. In particular $\Ext^1_Y(\cM_i',\OO_Y)=\Ext^1_{Y_i}(\cM_{f_i},\OO_{Y_i})=0$.
+
+\emph{Step 2. $\deg(\cL_i'|_{Y_x})=r_i$}, hence degrees add. The morphism $g_i$ is an isomorphism
+outside a finite set $\Sigma_i\subset(Y_i)_x$. Choose $s\in H^0(Y_i,\cL_i)$ as in
+Lemma~\ref{lem:section}, avoiding the associated points of $(Y_i)_x$ and the images of all associated points
+of $Y_x$, and with
+$(s=0)\cap(Y_i)_x$ disjoint from $\Sigma_i$. Then $g_i^*s$ is a nonzerodivisor on $\OO_{Y_x}$ and its
+zero scheme on $Y_x$ is isomorphic to $(s=0)\cap(Y_i)_x$, of length $r_i$.
+
+\emph{Step 3.} Choose $s_i\in H^0(Y,\cL_i')$ without common zero on $Y_x$, hence on $Y$ after
+shrinking $X$. The Koszul sequence $0\to\OO_Y\xrightarrow{(s_1,-s_2)}\cL_1'\oplus\cL_2'\to\cL\to0$ is
+exact. The composite $\cM_1'\oplus\cM_2'\to\cL_1'\oplus\cL_2'\to\cL$ is surjective, and its kernel is
+an extension of $\OO_Y$ by $\OO_Y^{\oplus(r_1+r_2-2)}$, which splits because $H^1(\OO_Y)=0$. So
+\[
+0\to\OO_Y^{\oplus(r_1+r_2-1)}\to\cM_1'\oplus\cM_2'\to\cL\to0,\qquad\Ext^1(\cM_1'\oplus\cM_2',\OO_Y)=0 .
+\]
+\emph{Step 4.} By Step 2, $\delta_x(f_1\otimes f_2)-1=r_1+r_2-1$, and Lemma~\ref{lem:unique} gives
+$\cM_1'\oplus\cM_2'\cong\cM_{f_1\otimes f_2}$ near $Y_x$.
+\end{proof}
+
+\subsection{Factorisation on smooth surfaces}
+
+\begin{theorem}\label{thm:factor}
+Let $X$ be a smooth surface, $x\in X$, and $f$ a map with $x$ as its only indeterminacy point near
+$x$. Let $(Y,\cL)$ be its normalised polarised graph. Let $E_1,\dots,E_s$ be the irreducible
+components of $(Y_x)_{\mathrm{red}}$ and $a_i:=\deg(\cL|_{E_i})\ge1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Over $\Spec\OO_{X,x}$, $\Pic(Y)$ is freely generated by relatively generated line bundles
+$\cL_1,\dots,\cL_s$ with $\deg(\cL_i|_{E_j})=\delta_{ij}$, and $\cL\cong\bigotimes_i\cL_i^{\otimes a_i}$.
+\item The map $f_i$ defined by a base point free linear system on $\cL_i$ is QLT at $x$, of rank
+$\ord_{E_i}(\m_x)$. Its normalised graph $Y_i$ is obtained from $Y$ by contracting the $E_j$,
+$j\ne i$.
+\item $f$ and $f_1^{\otimes a_1}\otimes\dots\otimes f_s^{\otimes a_s}$ have the same normalised
+polarised graph, and near $Y_x$
+\[
+\cM_f\cong\bigoplus_{i=1}^s\bigl(g_i^*\cM_{f_i}\bigr)^{\oplus a_i},\qquad g_i\colon Y\to Y_i .
+\]
+The bundles $g_i^*\cM_{f_i}$ are indecomposable and pairwise non-isomorphic.
+The QLT factors and their exponents are unique up to permutation and equivalence near $x$.
+\item $f$ is QLT at $x$ iff $\cM_f$ is indecomposable iff $s=1$ and $a_1=1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Work over $\Spec\OO_{X,x}$, which has trivial Picard group. The finitely many
+line bundles, generators and isomorphisms used for the factorisation spread out
+after shrinking $X$ about $x$. We make no assertion about the absolute Picard
+group of an arbitrary affine neighbourhood.
+
+(1) Let $h\colon W\to Y$ be the minimal resolution. Then $\phi=p\circ h\colon W\to X$ is a composition
+of point blowups, so near $W_x$ the group $\Pic(W)$ is freely generated by the exceptional curves
+$E'_1,\dots,E'_n$, whose intersection matrix is unimodular. Hence there are divisors $D'_k$ supported
+on $\Exc(\phi)$ with $D'_k\cdot E'_l=-\delta_{kl}$. The line bundle $\OO_W(-D'_k)$ is nef over $X$,
+hence globally generated \cite[Thm.~12.1]{Li}. Let $E'_{k(i)}$ be the strict transform of $E_i$. The
+morphism over $X$ defined by $\OO_W(-D'_{k(i)})$ contracts every $h$-exceptional curve, so it is constant on the connected fibres of $h$. The reduced image of its graph in
+$Y\times\PP^N$ is proper and quasi-finite over $Y$, hence finite. It is birational over
+the normal surface $Y$, so is isomorphic to $Y$. This proves descent, and $\OO_W(-D'_{k(i)})\cong h^*\cL_i$ for a globally generated line bundle $\cL_i$ on $Y$ with
+$\deg(\cL_i|_{E_j})=\delta_{ij}$. If a line bundle $\cL'$ on $Y$ has degree zero on every $E_j$, then
+$h^*\cL'\cong\OO_W(D)$ with $D$ exceptional and $D\cdot E'_l=0$ for all $l$, so $D=0$ and
+$\cL'\cong h_*h^*\cL'$ is trivial. This proves (1).
+
+(2) $\cL_i$ is nef, of degree zero exactly on the $E_j$, $j\ne i$. Let
+$Y\xrightarrow{g_i}Y_i\to X\times\PP^{N_i}$ be the Stein factorisation of the morphism given by $p$ and
+a base point free linear system on $\cL_i$. Then $Y_i$ is normal, $g_i$ contracts exactly the $E_j$,
+$j\ne i$, and $Y_i$ is finite and birational over the closure of the graph of $f_i$. So $Y_i$ is the
+normalised graph of $f_i$ and $\cL_i\cong g_i^*\OO_{Y_i}(1)$. Its fibre over $x$ has reduced
+structure the irreducible curve $g_i(E_i)$, on which $\OO_{Y_i}(1)$ has degree one: $f_i$ is QLT. The
+rank is the length of $\OO_{(Y_i)_x}$ at the generic point of $g_i(E_i)$, where $g_i$ is an
+isomorphism, i.e. $\ord_{E_i}(\m_x)$.
+
+(3) The products of sections of the $\cL_i$ span a linear system on $\cL$ which is base point free.
+Since $\cL$ is $p$-ample, the induced morphism $Y\to X\times\PP^N$ contracts no curve. It is finite
+and birational onto the closure of the graph of $\bigotimes_if_i^{\otimes a_i}$. Hence $(Y,\cL)$ is
+the normalised polarised graph of this product. As $\cM_f$ depends only on $(Y,\cL)$, iterating
+Proposition~\ref{prop:additive} gives the decomposition. Each $g_i^*\cM_{f_i}$ is indecomposable by
+Theorem~\ref{thm:QLT}(3), since $\End_Y(g_i^*\cM_{f_i})=\End_{Y_i}(\cM_{f_i})$ (Step 1 of
+Proposition~\ref{prop:additive}). They are pairwise non-isomorphic since their determinants $\cL_i$
+are.
+
+For uniqueness, suppose a product of QLT maps has the same normalised polarised
+graph. The projections from $Y$ onto the normalised graphs of the factors are proper
+birational morphisms of normal surfaces. Each factor has one reduced exceptional curve.
+Its strict transform on $Y$ is the only component mapping onto that curve, and maps
+birationally to it. Thus the pulled-back polarisation has degree vector one of the
+standard basis vectors. Part (1) identifies it with exactly one $\cL_i$. Its contracted
+curves and polarised Stein factor are those of (2), and summing degrees shows that
+the $i$-th factor occurs exactly $a_i$ times.
+
+(4) follows from (3) and Theorem~\ref{thm:QLT}.
+\end{proof}
+
+\begin{remark}[Zariski's factorisation]\label{rem:zariski}
+Over $R=\OO_{X,x}$ choose the exceptional representation
+$\cL_i=\OO_Y(-D_i)$ furnished by the proof of Theorem~\ref{thm:factor}.
+Indeed $\OO_W(-D'_{k(i)})$ is trivial on the punctured spectrum and this
+trivialisation determines an exceptional Cartier divisor on $Y$. It is effective
+since its sections are functions regular away from $x$, hence in $R$ by normality,
+and they generate the line bundle. The ideal $\cP_i=p_*\cL_i$ is complete by
+the valuative criterion, and $\cP_i\OO_Y=\cL_i$.
+
+On any common resolution principalising a putative product decomposition of
+$\cP_i$ the multidegree vector of its polarisation is still a unit vector.
+The two factors would have nonnegative multidegrees adding to this vector.
+A factor with zero multidegree has trivial exceptional divisor by negative
+definiteness, hence is the unit ideal. Thus $\cP_i$ is simple. The product
+$\prod_i\cP_i^{a_i}$ is complete by Zariski's product theorem
+\cite[Thm.~7.1]{Li} and agrees with $\fa$ after extension to $Y$, so it equals
+$\bar\fa$. Conversely a simple complete ideal yields just one factor with exponent
+one. Finally, any prime divisor over $x$ occurs on a sequence of point blowups,
+where its dual degree vector defines a QLT class as in Theorem~\ref{thm:factor}.
+This construction is unchanged on further blowups, by uniqueness of the line
+bundle with those degrees. We obtain bijections
+\[
+ \{\text{QLT classes at }x\}\longleftrightarrow
+ \{\text{simple complete $\m_x$-primary ideals}\}\longleftrightarrow
+ \{\text{prime divisors over }x\}.
+\]
+The rank of a class is $\ord_x(\cP)=\ord_E(\m_x)$ by \B{Thm.~5.3}.
+\end{remark}
+
+\begin{remark}[Rational germs]\label{rem:rationalfactor}
+The geometric factorisation and splitting hold on a rational surface germ provided the dual classes exist in $\Pic(W)$, i.e.
+$\Pic(W)\to\Z^n$, $\cL\mapsto(\deg\cL|_{E'_l})_l$, is surjective near $W_x$. This holds over the
+completion of $\OO_{X,x}$ by lifting line bundles from the reduced fibre through
+its infinitesimal neighbourhoods (the obstructions lie in $H^2$ on a curve) and applying
+formal existence. For such a source the triviality criterion for a line bundle of zero
+degrees is \cite[Thm.~12.1(i)]{Li}. In general it is a condition on the local class group, as in
+\B{Cor.~10.13}. See \S\ref{sec:duval} for Du Val germs.
+\end{remark}
+
+\section{Intersections and stable morphisms on smooth surfaces}\label{sec:smooth}
+
+Throughout this section $X$ is a smooth surface, $x\in X$ a closed point, and every map $f$ considered has $x$
+as its only indeterminacy point near $x$. Let $\fa=\fa_f\subseteq\OO_X$ be its primitive base ideal
+\B{Rem.~3.5}. Near $x$ it is cosupported at $x$, $\Yn$ is the normalised blowup of $\fa$, and
+$\OO_{\Yn}(1)=\fa\cdot\OO_{\Yn}=\OO_{\Yn}(-F_f)$ for an effective Cartier divisor $F_f$ with support in
+$\Yn_x$. Recall $\delta_x(f)=\mu_x(f^*H)=\ord_x(\fa)$ \B{Thm.~5.3} and $\lambda_x(f)=\lct_x(\fa)$
+\B{Rem.~6.3}. Sheaves supported at $x$ are identified with their stalks.
+
+\subsection{The multiplier ideal}
+Let $\phi\colon W\to X$ be a log resolution of $\fa$ with $\fa\cdot\OO_W=\OO_W(-F)$, so that
+$\cJ(\fa)=\phi_*\OO_W(K_{W/X}-F)$. Then $\cJ(\fa)=\OO_X$ near $x$ iff $\lct_x(\fa)>1$.
+
+\begin{theorem}\label{thm:D}
+$R^1p_*\OO_{\Yn}(-1)\cong\sExt^1_{\OO_X}\bigl(\cJ(\fa),\OO_X\bigr)\cong\sExt^2_{\OO_X}\bigl(\OO_X/\cJ(\fa),\OO_X\bigr)$
+near $x$. In particular $\bigl(R^1p_*\OO_{\Yn}(-1)\bigr)_x$ is the Matlis dual of
+$\OO_{X,x}/\cJ(\fa)_x$.
+\end{theorem}
+\begin{proof}
+The morphism $\phi$ factors through $h\colon W\to\Yn$, with $h^*\OO_{\Yn}(1)=\OO_W(-F)$. Since $\Yn$
+has rational singularities near $\Yn_x$ (Lemma~\ref{lem:rational}),
+$R^1p_*\OO_{\Yn}(-1)\cong R^1\phi_*\OO_W(F)$. Shrink $X$ so that $\omega_X\cong\OO_X$, and put
+$\cG:=\OO_W(K_{W/X}-F)$. Grothendieck duality for $\phi$, with $\phi^!\OO_X=\OO_W(K_{W/X})$, gives
+\[
+R\phi_*\OO_W(F)=R\phi_*R\sHom\bigl(\cG,\phi^!\OO_X\bigr)\cong R\sHom_{\OO_X}\bigl(R\phi_*\cG,\OO_X\bigr).
+\]
+By local vanishing \cite[Thm.~9.4.1]{Laz}, $R\phi_*\cG=\cJ(\fa)$. So
+$R^1\phi_*\OO_W(F)\cong\sExt^1(\cJ(\fa),\OO_X)\cong\sExt^2(\OO_X/\cJ(\fa),\OO_X)$, and the last sheaf
+is the local dual of the finite length sheaf $\OO_X/\cJ(\fa)$ when $\cJ(\fa)\ne\OO_X$ at $x$.
+\end{proof}
+
+\begin{corollary}\label{cor:adj}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\len R^1p_*\OO_{\Yn}(-1)=\len\bigl(\OO_X/\cJ(\fa)\bigr)$.
+\item $\delta_x(f)-1=\dim_k\Soc\bigl(\OO_{X,x}/\cJ(\fa)_x\bigr)$.
+\item If $\ord_x(\fa)\ge2$, then $\cJ(\fa)_x$ is minimally generated by $\ord_x(\fa)$ elements.
+\item $f$ is linear type at $x$ $\iff$ $\cJ(\fa)=\OO_X$ near $x$ $\iff$ $\lambda_x(f)>1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For (i) and (ii), Matlis duality preserves length and exchanges $\cN_f\otimes k(x)$ with the socle. Use
+Corollary~\ref{cor:lt}. (iii): by Hilbert--Burch the Cohen--Macaulay type of $\OO_{X,x}/J$ is
+$\mu(J)-1$ for an $\m_x$-primary ideal $J$, where $\mu$ is the minimal number of generators. (iv): by
+(ii), $\cJ(\fa)_x=\OO_{X,x}$ iff $\delta_x(f)=1$.
+\end{proof}
+
+\begin{remark}
+For $\ord_x(\fa)\ge2$, part (iii) also follows from the point-basis description of
+adjoints and the generator formula for complete ideals in dimension two. Part (iv)
+and \B{Thm.~9.10} identify the condition $\lambda_x(f)>1$ with $\lambda_x^1(f)=1$.
+\end{remark}
+
+\subsection{Two lemmas}
+
+\begin{lemma}[Riemann--Roch]\label{lem:RR}
+Let $\phi\colon W\to X$ be a proper birational morphism from a smooth surface which is an isomorphism
+over $X\setminus\{x\}$ near $x$, and $K=K_{W/X}$. For every divisor $D$ supported on $\Exc(\phi)$,
+$\phi_*\OO_W(D)\subseteq\OO_X$ is an ideal sheaf cosupported at $x$, and
+\[
+\chi'(D):=\len\bigl(\OO_X/\phi_*\OO_W(D)\bigr)+\len R^1\phi_*\OO_W(D)=-\tfrac12\,D\cdot(D-K).
+\]
+\end{lemma}
+\begin{proof}
+A local section of $\phi_*\OO_W(D)$ is a rational function regular on $X\setminus\{x\}$, hence regular
+on $X$ by normality. So $\phi_*\OO_W(D)\subseteq\OO_X$, with equality away from $x$.
+Both sides of the formula vanish for $D=0$. Let $E$ be a prime exceptional curve. Then $E\cong\PP^1$ and
+$E^2+K\cdot E=-2$. From $0\to\OO_W(D)\to\OO_W(D+E)\to\OO_E(D+E)\to0$ and $R^2\phi_*=0$, taking lengths
+in the long exact sequence gives
+$\chi'(D)-\chi'(D+E)=\chi(\OO_E(D+E))=(D+E)\cdot E+1$. The right-hand side
+$\varepsilon(D)=-\frac12D(D-K)$ satisfies the same recursion:
+$\varepsilon(D)-\varepsilon(D+E)=D\cdot E+\frac12(E^2-K\cdot E)=(D+E)\cdot E+1$. Every exceptional
+divisor is reached from $0$ by adding and subtracting prime components.
+\end{proof}
+
+\begin{lemma}\label{lem:free}
+$p_*\cM_f^\vee$ is locally free of rank $\delta_x(f)$ near $x$.
+\end{lemma}
+\begin{proof}
+Work over $R=\OO_{X,x}$ and put $B_f=H^0(\Yn,\cM_f)$. The evaluation map
+$B_f\otimes_R\OO_{\Yn}\to\cM_f$ is surjective by Lemma~\ref{lem:nofree}
+and is an isomorphism at the generic point. Every $R$-linear form $B_f\to R$
+therefore kills the kernel of evaluation after pullback, since its image in $\OO_{\Yn}$
+vanishes generically. Thus $H^0(\Yn,\cM_f^\vee)=\Hom_R(B_f,R)$.
+A dual of a finite module over a regular local surface is free. Indeed, dualising a free
+presentation exhibits the dual as a second syzygy, and $R$ has global dimension two.
+The rank can be read at the generic point.
+\end{proof}
+
+\subsection{The intersection theorem}
+
+\begin{definition}\label{def:stable}
+Let $\cM,\cM'$ be vector bundles on $Y$, with $p\colon Y\to X$. Let
+$[\OO](\cM,\cM')\subseteq p_*\sHom(\cM,\cM')$ be the image of the composition map
+\[
+p_*\sHom(\cM,\OO_Y)\otimes_{\OO_X}p_*\sHom(\OO_Y,\cM')\to p_*\sHom(\cM,\cM'),
+\]
+and $\sHomst(\cM,\cM'):=p_*\sHom(\cM,\cM')/[\OO](\cM,\cM')$. Over an affine open $U$, $[\OO]$
+consists of the morphisms which factor through a free sheaf $\OO^{\oplus a}$.
+\end{definition}
+
+Let $f,g$ be two maps with primitive base ideals $\fa,\fb$. Let $Y$ be the normalised graph of
+$f\otimes g$, with $g_f\colon Y\to\Yn_f$ and $g_g\colon Y\to\Yn_g$. We write
+$\cL_f=g_f^*\OO(1)=\OO_Y(-F_f)$, $\cL_g=\OO_Y(-F_g)$, and $\cM_f,\cM_g$ for the pullbacks of the
+bundles to $Y$. By Step~1 of Proposition~\ref{prop:additive} they have the same cohomological
+properties on $Y$ as on the graphs, and the same holds on any normal surface with rational
+singularities dominating $Y$. The sheaves below do not depend on the model. Put
+\[
+\stab fg:=\len\sHomst(\cM_f,\cM_g).
+\]
+This is finite: $\sHomst(\cM_f,\cM_g)$ is coherent and supported at $x$, because over $X\setminus\{x\}$
+the morphism $p$ is an isomorphism, and a morphism between vector bundles factors locally through a
+free sheaf.
+
+\begin{lemma}\label{lem:int}
+For general hyperplanes $H\subset\PP^n$ and $H'\subset\PP^{n'}$:
+$\ (f^*H\cdot g^*H')_x=-F_f\cdot F_g$. For $f=g$ this is the multiplicity $e(\fa)$ of $\fa$ at $x$.
+\end{lemma}
+\begin{proof}
+On a common smooth principalisation $\phi\colon W\to X$ write
+$\phi^*f^*H=D_f+F_f$ and $\phi^*g^*H'=D_g+F_g$. The moving systems
+on $W$ are base point free. Choose $D_f$ meeting the fibre in finitely many
+points and then $D_g$ avoiding them. By the projection formula the local
+intersection is $F_f\cdot D_g=-F_f\cdot F_g$, since a divisor pulled back
+from $X$ has zero intersection with each exceptional curve.
+
+For the multiplicity statement, the valuative criterion and Lemma~\ref{lem:RR}
+give, for $n>0$ and $R=\OO_{X,x}$,
+\[
+ \len(R/\overline{\fa_x^n})=-\tfrac12 n^2 F_f^2-\tfrac12 n F_f\cdot K_{W/X}.
+\]
+Here $H^1(\OO_W(-nF_f))=0$ by generation. By \cite[Thm.~7.1]{Li},
+$\overline{\fa_x^n}=(\overline{\fa_x})^n$. The ideal $\fa_x$ is a reduction
+of its integral closure, so their Hilbert--Samuel multiplicities agree.
+Indeed, finiteness of the integral extension of Rees algebras gives
+$(\overline{\fa_x})^{n+c}\subseteq\fa_x^n\subseteq(\overline{\fa_x})^n$
+for fixed $c$ and all $n$, which suffices to compare leading coefficients.
+Thus $e(\fa)=-F_f^2$. Applying this to $\fa^a\fb^b$ gives
+$e(\fa^a\fb^b)=-(aF_f+bF_g)^2$ for positive integers $a,b$.
+Half the coefficient of $ab$ is the mixed multiplicity $e(\fa\,|\,\fb)$.
+\end{proof}
+
+\begin{theorem}[Intersection theorem]\label{thm:E}
+For maps $f,g$ on a smooth surface with $x$ as only indeterminacy point near $x$,
+\[
+\len\sHomst(\cM_f,\cM_g)=e(\fa\,|\,\fb)=(f^*H\cdot g^*H')_x .
+\]
+In particular $\stab fg=\stab gf$.
+\end{theorem}
+\begin{proof}
+Work over $R=\OO_{X,x}$ and pull the bundles to a common smooth resolution $W$.
+Write $D=F_g$, $r=\rk\cM_f$, $V=\cM_f^\vee$ and $B=H^0(W,V)\simeq R^r$
+by Lemma~\ref{lem:free}. We have $H^1(W,V)=0$ by the construction of $\cM_f$.
+Put $J=H^0(W,\OO_W(-D))=\overline{\fb_x}$.
+
+\emph{Reduction to a line bundle.}
+The extension $0\to\OO_W^{\oplus(\rk\cM_g-1)}\to\cM_g\to\cL_g\to0$
+induces a surjection on $\Hom(\cM_f,-)$ because $H^1(V)=0$.
+Its kernel factors through free sheaves. Every map $\OO_W^{\oplus a}\to\cL_g$
+lifts to $\cM_g$ since $H^1(\OO_W)=0$. Thus the induced map on stable Hom is
+an isomorphism. Composition through free sheaves into
+$\cL_g=\OO_W(-D)$ gives precisely the submodule $JB$ of $B$. Hence
+\[
+ \sHomst(\cM_f,\cM_g)_x\simeq H^0(W,V(-D))/JB .
+\]
+
+\emph{Restriction to the exceptional divisor.}
+Since $\OO_W(-D)$ is generated, $V(-D)$ is a quotient of a finite sum of copies
+of $V$. Right exactness of $H^1$ gives $H^1(V(-D))=0$. Restriction now gives
+\[
+ 0\longrightarrow H^0(W,V(-D))/JB\longrightarrow B/JB
+ \longrightarrow H^0(D,V|_D)\longrightarrow0 .
+\]
+Also $H^1(D,V|_D)=0$ by right exactness. Applying the same argument to the
+structure sheaf gives $H^0(D,\OO_D)=R/J$ and $H^1(D,\OO_D)=0$.
+
+\emph{The degree term.}
+By dualising \eqref{eq:M} and restricting to $D$ we obtain
+$0\to\OO_D(F_f)\to V|_D\to\OO_D^{\oplus(r-1)}\to0$.
+The degree formula for cycles in \S\ref{sec:setting} applies also when $D$ is nonreduced.
+Consequently
+\[
+ \chi(D,V|_D)=r\chi(D,\OO_D)+F_f\cdot D .
+\]
+Taking lengths in the restriction sequence, we get
+\[
+ \stab fg=r\,\len(R/J)-\bigl(r\,\len(R/J)+F_f\cdot D\bigr)
+          =-F_f\cdot F_g .
+\]
+Lemma~\ref{lem:int} identifies this number with the required local intersection.
+\end{proof}
+
+\begin{corollary}[Cohomology under products]\label{cor:polar}
+For two maps as above,
+\[
+ \len\cN_{f\otimes g}=\len\cN_f+\len\cN_g+\stab fg.
+\]
+\end{corollary}
+\begin{proof}
+On $W$ the divisor of the product is $F_f+F_g$. For effective exceptional $F$,
+$\phi_*\OO_W(F)=\OO_X$ by normality. Apply Lemma~\ref{lem:RR} to $F_f+F_g$,
+$F_f$ and $F_g$. The difference of the three Euler expressions is $-F_f\cdot F_g$,
+which equals $\stab fg$ by Theorem~\ref{thm:E}.
+\end{proof}
+
+\subsection{The contraction algebra}
+
+\begin{definition}
+For a map $f$ as in Theorem~\ref{thm:B}, the \emph{contraction algebra} at $x$ is
+\[
+\Acon(f):=\sHomst(\cM_f,\cM_f)=p_*\sEnd(\cM_f)/[\OO]\;\cong\;\cA_f/\cA_fe_0\cA_f,
+\]
+where $e_0\in\cA_f$ is the idempotent of the summand $\OO_{\Yn}$. It is a coherent sheaf of
+$\OO_X$-algebras supported at $x$, i.e. a finite-dimensional $k$-algebra. This is the definition of
+Donovan--Wemyss \cite{DW} for flopping contractions, applied to $(\Yn,\OO_{\Yn}(1))\to X$.
+\end{definition}
+
+\begin{corollary}\label{cor:cartan}
+Let $X$ be a smooth surface and $f=\bigotimes_if_i^{\otimes a_i}$ the factorisation of
+Theorem~\ref{thm:factor}, with $\cP_i=p_*\cL_i$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\dim_k\Acon(f)=e(\fa)=\len(\OO_X/\bar\fa)+\len\bigl(\OO_X/\cJ(\fa)\bigr)$.
+\item $\len\sHomst(g_i^*\cM_{f_i},g_j^*\cM_{f_j})=\ord_{E_i}(\cP_j)=\ord_{E_j}(\cP_i)=(G^{-1})_{ij}$,
+where $G=(-E_i\cdot E_j)$ is the intersection matrix of the components of $\Yn_x$ \textup{(}with
+Mumford's rational intersection numbers\textup{)}. So $\Acon(f)$ is Morita equivalent to
+$\sHomst(\cM,\cM)$, $\cM=\bigoplus_ig_i^*\cM_{f_i}$, an algebra with $s$ orthogonal idempotents and
+Cartan matrix $G^{-1}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Apply Theorem~\ref{thm:E} with $f=g$. On a resolution, $H^1(\OO_W(-F_f))=0$
+by relative generation. Lemma~\ref{lem:RR} gives
+\[
+ \len(\OO_X/\bar\fa)+\len\cN_f
+   =\chi'(-F_f)+\chi'(F_f)=-F_f^2=e(\fa).
+\]
+Use Corollary~\ref{cor:adj}(i) to identify the second length.
+
+(ii) Write $\cL_i=\OO_Y(-D_i)$ with
+$D_i=\sum_kc_{ik}E_k$, $c_{ik}=\ord_{E_k}(\cP_i)$. Then $D_i\cdot E_j=-\delta_{ij}$ says
+$(c_{ik})=G^{-1}$, and $-D_i\cdot D_j=-\sum_kc_{jk}\,D_i\cdot E_k=c_{ji}$. Apply
+Theorem~\ref{thm:E} and Theorem~\ref{thm:factor}(3).
+
+We justify that the indicated idempotents of the algebra with one copy per component
+are primitive. Pass to the completion of $\OO_{X,x}$. Flat base change preserves
+the extension, its minimality and the stable Hom spaces, since the latter have finite length.
+The proof of Theorem~\ref{thm:QLT}(3) works over the completed base as well, and
+$Rg_{i*}\OO=\OO$ is preserved by flat base change. Thus the pulled-back summands
+remain indecomposable and their determinants still distinguish them.
+Their endomorphism rings are finite over a complete local ring and hence semiperfect
+(idempotents lift modulo the maximal ideal by completeness). Having no nontrivial
+idempotents, these rings are local. The stable quotients are nonzero by the positive
+diagonal entries above, hence are local too. An isomorphism in the stable category
+would lift to mutually inverse maps up to elements of the radicals of these two local
+rings. Both composites would then be units, giving an actual isomorphism.
+The stable summands are therefore pairwise distinct. Keeping one copy of each gives
+a full idempotent and removes precisely the repetitions. Since $k$ is algebraically
+closed, the lengths just computed are the entries of the Cartan matrix of this basic algebra.
+\end{proof}
+
+\begin{proposition}[Linear type]\label{prop:lt}
+Let $f$ be linear type and not regular at $x$, on a smooth surface. Then
+$\fa_x=(z_1,z_2^m)$ for a regular system of parameters $z_1,z_2$ of $\OO_{X,x}$, $\Yn$ is smooth for $m=1$ and has a single $A_{m-1}$ singularity on $\Yn_x$
+for $m>1$, and near $x$
+\[
+\cA_f\cong\sEnd_{\OO_X}(\OO_X\oplus\fa),\qquad\Acon(f)\cong\OO_X/\fa\cong k[t]/(t^m),\qquad
+\lambda_x(f)=1+\frac1{\dim_k\Acon(f)}.
+\]
+\end{proposition}
+\begin{proof}
+By \B{Thm.~9.10} a general member of $\fa$ is smooth at $x$. Choose it as $z_1$.
+Modulo $z_1$ the ideal is a power of the maximal ideal in a DVR, giving the normal
+form. The two charts have equations $z_1t=z_2^m$ and $z_1=sz_2^m$ in local
+coordinates. Here $\cM_f=\cL=\fa\OO_{\Yn}$, $p_*\sEnd(\cL)=\OO_X$,
+$p_*\sHom(\OO,\cL)=p_*\cL=\bar\fa=\fa$ and $p_*\sHom(\cL,\OO)=p_*\OO_{\Yn}(F_f)=\OO_X$. So
+$\cA_f\cong\bigl(\begin{smallmatrix}\OO_X&\OO_X\\\fa&\OO_X\end{smallmatrix}\bigr)\cong\sEnd(\OO_X\oplus\fa)$,
+and $[\OO](\cL,\cL)=\fa$. Finally $\lct(z_1,z_2^m)=1+1/m$ \B{Ex.~6.8}.
+\end{proof}
+
+\begin{example}\label{ex:table}
+Let $X=\A^2$ with coordinates $x,y$, and $0$ the origin.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{The $\m^a$-map.} Its normalised graph is $\Bl_0\A^2$ with exceptional
+curve $E$ and $\OO_{\Yn}(1)=\OO(-aE)$. It is equivalent to the $a$-fold product
+of $(x:y)$. Proposition~\ref{prop:additive} therefore gives
+$\cM_f=\OO(-E)^{\oplus a}$ and Proposition~\ref{prop:lt} gives $\Acon(f)=\Mat_a(k)$.
+\item \emph{$f=(x^n:y(y-x))$, $n\ge3$} \B{Ex.~7.7}. On the first blowup in the chart $y=xv$ the residual ideal is
+$(x^{n-2},v(v-1))$. It equals the product $(x^{n-2},v)(x^{n-2},v-1)$
+since the factors are comaximal. In the complementary direction there is no further
+base point. Comparing with the transforms of the following two order-one ideals,
+we obtain $\bar\fa=\cP_1\cP_2$ with $\cP_1=(y,x^{n-1})$,
+$\cP_2=(y-x,x^{n-1})$, both linear type, so $\cM_f\cong\cL_1\oplus\cL_2$. Directly,
+$\sHomst(\cL_i,\cL_j)=(\cP_j:\cP_i)/\cP_j$, of lengths $n-1,1,1,n-1$. The total is $2n=e(\fa)$, and
+$G^{-1}=\bigl(\begin{smallmatrix}n-1&1\\1&n-1\end{smallmatrix}\bigr)$.
+\item \emph{$f=(x^2:y^3)$.} $\bar\fa=(x^2,xy^2,y^3)$ is simple, $\Yn$ is the weighted blowup with
+weights $(3,2)$ and $[\Yn_x]=2[E]$. Indeed the Newton edge joins
+$(2,0)$ and $(0,3)$, and its primitive inward normal is $(3,2)$. The induced
+map of the reduced exceptional curve has degree one by \B{Thm.~5.5}. So $f$ is QLT of rank $2$, $\cM_f$ is an indecomposable bundle of
+rank $2$, $\dim\Acon(f)=e(\fa)=6$, and $\cJ(\fa)=\m_0$.
+Indeed $R/\bar\fa$ has basis $1,x,y,xy,y^2$, so Corollary~\ref{cor:cartan}(i)
+gives $\len(R/\cJ(\fa))=1$.
+\end{enumerate}
+\end{example}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+map on $\A^2$ & $\delta=\rk\cM_f$ & $\len\cN_f$ & $\cM_f$ & $\dim\Acon=e(\fa)$\\
+\midrule
+$(x:y^m)$ & $1$ & $0$ & $\cL$ & $m$\\
+$\m^a$-map & $a$ & $a(a-1)/2$ & $\OO(-E)^{\oplus a}$ & $a^2$\\
+$(x^n:y(y-x))$ & $2$ & $1$ & $\cL_1\oplus\cL_2$ & $2n$\\
+$(x^2:y^3)$ & $2$ & $1$ & indecomposable & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}
+Writing $F_f=\sum m_i E_i^*$ in the orthogonal basis of total transforms of exceptional
+curves of successive point blowups gives $\dim_k\Acon(f)=-F_f^2=\sum_i m_i^2$.
+The smoothness assumption matters. On the minimal resolution of the $A_1$ surface
+singularity, the total space of $\OO_{\PP^1}(-2)$ with projection $u$, the
+maximal ideal gives $\cL=u^*\OO_{\PP^1}(2)$.
+The pullback of $0\to\OO\to\OO(1)^{\oplus2}\to\OO(2)\to0$ is minimal
+since $H^1(u^*\OO(-1))=0$, so $\cM_f=u^*\OO(1)^{\oplus2}$.
+The products of sections of $u^*\OO(1)$ and $u^*\OO(-1)$ span all positive
+graded pieces of $\bigoplus_{j\ge0}H^0(\PP^1,\OO(2j))$ and no constants.
+Thus $\Acon(f)\simeq\Mat_2(k)$ has dimension four, whereas $-F_f^2=2$.
+\end{remark}
+
+\subsection{The kernel category}
+
+\begin{proposition}\label{prop:kernel}
+In the situation of Theorem~\ref{thm:B} let
+$\mathcal C_f:=\{\cF\in\Db(\coh\Yn):Rp_*\cF=0\}$. Under the equivalence $Rp_*R\sHom(\cT_f,-)$, the
+category $\mathcal C_f$ corresponds to the complexes of $\cA_f$-modules whose cohomology sheaves are
+$\Acon(f)$-modules. If $X$ is smooth there is a semiorthogonal decomposition
+\[
+\Db(\coh\Yn)=\bigl\langle\mathcal C_f,\ Lp^*\Db(\coh X)\bigr\rangle .
+\]
+\end{proposition}
+\begin{proof}
+For $\cF\in\Db(\coh\Yn)$, $Rp_*R\sHom(\cT_f,\cF)e_0=Rp_*R\sHom(\OO,\cF)=Rp_*\cF$. So $Rp_*\cF=0$
+iff $e_0$ kills every cohomology sheaf of $Rp_*R\sHom(\cT_f,\cF)$, and an $\cA_f$-module killed by
+$e_0$ is the same as an $\cA_f/\cA_fe_0\cA_f$-module. If $X$ is smooth, $Lp^*$ preserves bounded
+complexes and is fully faithful because $Rp_*Lp^*\cG\cong\cG\otimes^LRp_*\OO=\cG$. Its right adjoint is
+$Rp_*$.
+\end{proof}
+For a smooth surface, the heart on $\mathcal C_f$ induced by the standard
+module heart therefore has one simple object per reduced fibre component by
+Corollary~\ref{cor:cartan}. This description of cohomology objects does not
+assert an equivalence with the bounded derived category of the quotient algebra.
+
+\section{Du Val germs}\label{sec:duval}
+
+\subsection{The dictionary}
+We use the notation of Bourbaki \cite{Bou}: simple roots $\alpha_i$, fundamental weights $\varpi_i$,
+highest root $\ha=\sum_jn_j\alpha_j$, root lattice $Q$ and weight lattice $P$.
+
+Let $x\in X$ be a Du Val surface germ and $\pi\colon\widetilde X\to X$ its minimal resolution, with
+exceptional curves $E_1,\dots,E_n$. On $\bigoplus_j\Z E_j$ put the positive definite form
+$(D,D'):=-D\cdot D'$. Then $\alpha_i:=E_i$ are the simple roots of a root system of type $A$, $D$ or
+$E$, with Cartan matrix $\bigl((\alpha_i,\alpha_j)\bigr)$, so that $Q=\bigoplus\Z E_j$ and $P=Q^\vee$.
+The fundamental cycle is $\ha$. Moreover $\m_x\OO_{\widetilde X}=\OO_{\widetilde X}(-\ha)$ (Remark~\ref{rem:wunram}). The resolution is crepant and $(\ha,\ha)=2$.
+
+Let $f\colon X\ratmap\PP^n$ be singular at $x$. Choose a resolution $\sigma\colon V\to\widetilde X$
+such that $f\circ\pi\circ\sigma$ is a morphism $h\colon V\to\PP^n$, and write
+$(\pi\sigma)^*f^*H=h^*H+E_f$, with $E_f\ge0$ exceptional ($f^*H$ is $\Q$-Cartier since $X$ is klt).
+The \emph{weight} of $f$ is
+\[
+\mathrm{wt}(f):=\sigma_*E_f=\sum_jc_j\alpha_j\in Q\otimes\Q,\qquad c_j=\ord_{E_j}(E_f).
+\]
+We say $f$ is \emph{minimally resolved} if one can take $V=\widetilde X$. Then
+$\mathrm{wt}(f)=\sum_im_i\varpi_i$ with $m_i=\deg(h^*\OO(1)|_{E_i})\in\Z_{\ge0}$.
+
+\begin{lemma}\label{lem:dict}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathrm{wt}(f)$ is a dominant integral weight, i.e. $(\mathrm{wt}(f),\alpha_i)\in\Z_{\ge0}$ for all $i$.
+\item $\delta_x(f)=(\mathrm{wt}(f),\ha)=\sum_jc_j(\alpha_j,\ha)$.
+\item $\lambda_x(f)\le1/\max_jc_j$, with equality if $f$ is minimally resolved.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $-E_f\equiv h^*H$ is nef over $X$, so
+$(\mathrm{wt}(f),\alpha_i)=-\sigma_*E_f\cdot E_i=-E_f\cdot\sigma^*E_i=h^*H\cdot\sigma^*E_i\in\Z_{\ge0}$. 
+(ii) Put $N=\sigma^*\ha$, so $\m_x\OO_V=\OO_V(-N)$. The morphism
+$V\to\Yn$ is an isomorphism at the generic point of every curve on $\Yn$.
+It therefore pushes $[N]$ to the cycle of $\Yn_x$ with its generic multiplicities.
+By the projection formula, as in the proof of \B{Thm.~8.2},
+\[
+\delta_x(f)=h^*H\cdot N=-E_f\cdot\sigma^*\ha=-\sigma_*E_f\cdot\ha=(\mathrm{wt}(f),\ha).
+\]
+(iii)
+$K_V=(\pi\sigma)^*K_X+A$ with $A\ge0$ $\sigma$-exceptional. If $(X,t\,f^*H)$ is generalised lc at $x$,
+the coefficients of $tE_f-A$ are $\le1$. Along the strict transform of $E_j$ this reads $tc_j\le1$. If
+$V=\widetilde X$ then $A=0$ and $E_f$ has simple normal crossing support, so these conditions are also
+sufficient.
+\end{proof}
+
+\begin{lemma}\label{lem:roots}
+In types $D_n$, $E_6$, $E_7$, $E_8$ there is a node $b$ with $n_b=\max_jn_j$ such that
+$\varpi_b-\tfrac12n_b\,\ha$ has non-negative coordinates in the basis of simple roots.
+\end{lemma}
+\begin{proof}
+In Bourbaki's numbering: for $D_n$ take $b=2$, where $\varpi_2=\ha$ and $n_2=2$. For $E_6,E_7,E_8$
+take the branch node $b=4$, with $n_4=3,4,6$:
+\[
+\begin{array}{lll}
+E_6:&\varpi_4=(2,3,4,6,4,2),&\tfrac32\ha=(\tfrac32,3,3,\tfrac92,3,\tfrac32);\\
+E_7:&\varpi_4=(4,6,8,12,9,6,3),&2\ha=(4,4,6,8,6,4,2);\\
+E_8:&\varpi_4=(10,15,20,30,24,18,12,6),&3\ha=(6,9,12,18,15,12,9,6).
+\end{array}
+\]
+To check the table, use the graph with edges $1$--$3$, $2$--$4$ and the
+chain $3$--$4$--$\cdots$--$n$. The Cartan matrix applied to each middle
+column gives the fourth unit vector. The displayed differences have
+nonnegative entries.
+\end{proof}
+
+\begin{theorem}\label{thm:duval}
+Let $x\in X$ be a Du Val germ and $f$ any rational map singular at $x$. Then
+\[
+\delta_x(f)\,\lambda_x(f)\le\frac2{\max_jn_j},
+\]
+that is $2,1,\frac23,\frac12,\frac13$ in types $A,D,E_6,E_7,E_8$. Equality holds for the maximal ideal
+map.
+\end{theorem}
+\begin{proof}
+Write $\mu=\mathrm{wt}(f)$ and $c_{\max}=\max_jc_j$. By Lemma~\ref{lem:dict} it suffices to show
+$(\mu,\ha)\le\frac2{\max_jn_j}c_{\max}$.
+
+\emph{Type $A$.} Here $\ha=\sum\alpha_j$ and $(\alpha_j,\ha)\ge0$, so
+$(\mu,\ha)=\sum_jc_j(\alpha_j,\ha)\le c_{\max}(\ha,\ha)=2c_{\max}$.
+
+\emph{Types $D,E$.} Let $b$ be as in Lemma~\ref{lem:roots}. A dominant $\mu$ pairs non-negatively with
+non-negative combinations of simple roots, so $c_b=(\mu,\varpi_b)\ge\frac12n_b(\mu,\ha)$, i.e.
+$(\mu,\ha)\le\frac2{n_b}c_b\le\frac2{n_b}c_{\max}$.
+
+\emph{Equality.} The maximal ideal map is minimally resolved with $E_f=\ha$, so
+$\delta=(\ha,\ha)=2$ and $\lambda=1/\max_jn_j$.
+\end{proof}
+
+\begin{remark}
+\B{Thm.~8.2} gives the constant $2$ for all klt surface germs. By Theorem~\ref{thm:duval} it is
+attained among Du Val germs only in type $A$. \B{Ex.~8.4} is the weight $2\varpi_r$ on $A_{2r-1}$:
+$c_j=\min(j,2r-j)$, so $\delta=c_1+c_{2r-1}=2$ and $\lambda=1/r$.
+\end{remark}
+
+\subsection{Linear type and QLT maps}
+Over the local base, by Lipman \cite{Li}, $\Pic(\widetilde X)\to P$, $\cL\mapsto\sum_j\deg(\cL|_{E_j})\varpi_j$, is
+injective near $\pi^{-1}(x)$ with image a lattice $P_X$, $Q\subseteq P_X\subseteq P$, and
+$\Cl(\OO_{X,x})\cong P_X/Q$. Indeed on the resolution of the local germ
+the kernel of the multidegree map is trivial by \cite[Thm.~12.1(i)]{Li},
+and removing the exceptional locus quotients the Picard group by the classes
+of the $E_i$. After completion $P_X=P$ for the completed germ by the lifting
+argument in Remark~\ref{rem:rationalfactor}.
+
+\begin{corollary}\label{cor:minuscule}
+Let $x\in X$ be a Du Val germ.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A map $f$ singular at $x$ is linear type at $x$ iff $\mathrm{wt}(f)=\varpi_i$ with $n_i=1$,
+i.e. iff its weight is minuscule.
+\item For every $i$ with $\varpi_i\in P_X$ there is a minimally resolved map $f_i$ with weight
+$\varpi_i$. It is QLT of rank $n_i$, the bundle $\cM_{f_i}$ is indecomposable of rank $n_i$, and
+$\lambda_x(f_i)=1/\max_j(\varpi_i,\varpi_j)$. Conversely a minimally resolved QLT map has a
+fundamental weight.
+\item \textup{(compare \B{Cor.~10.13} over $\mathbb C$)} $x\in X$ admits a linear type map singular at $x$ iff
+$\Cl(\OO_{X,x})\ne0$.
+\item If $P_X=P$, every minimally resolved $f$ satisfies
+$\cM_f\cong\bigoplus_{i:m_i>0}(g_i^*\cM_{f_i})^{\oplus m_i}$ near $\Yn_x$, where $\mathrm{wt}(f)=\sum m_i\varpi_i$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Put $m_i=(\mathrm{wt}(f),\alpha_i)$. These are nonnegative integers even when
+$f$ requires further blowups. By Corollary~\ref{cor:lt} and Lemma~\ref{lem:dict},
+linear type means $\delta=\sum_i m_in_i=1$. This happens exactly when one
+$m_i$ equals one at a node with $n_i=1$ and all the other $m_j$ vanish.
+
+(ii) Let $\cL_i$ be the line bundle on $\widetilde X$ with degrees $\deg(\cL_i|_{E_j})=\delta_{ij}$.
+It is nef, hence globally generated near $\pi^{-1}(x)$ \cite[Thm.~12.1]{Li}, and as in
+Theorem~\ref{thm:factor}(2) it defines a map $f_i$ whose normalised graph is $\widetilde X$ with the
+$E_j$, $j\ne i$, contracted. The fibre over $x$ is the image of $E_i$ with multiplicity
+$\ord_{E_i}(\m_x)=n_i$, and $\OO(1)$ has degree one on it. So $f_i$ is QLT of rank $n_i$. Apply
+Theorem~\ref{thm:QLT}. The threshold is Lemma~\ref{lem:dict}(iii) with $c_j=(\varpi_i,\varpi_j)$.
+Conversely, if a minimally resolved $f$ is QLT then exactly one $m_i$ is non-zero and it equals one.
+
+(iii) If $\Cl(\OO_{X,x})=0$ then $f^*H$ is Cartier, so $E_f$ has integral
+coefficients and $\mathrm{wt}(f)\in Q$. No nonzero minuscule weight lies in $Q$,
+by the ADE root tables \cite[Ch.~VI]{Bou}, contradicting (i).
+Conversely, in a nonzero coset in $P_X/Q$ choose a weight of least norm and
+move it into the dominant chamber by the Weyl group, which preserves the coset.
+Write the result as $\mu$. If $(\mu,\ha)\ge2$, then $\mu-\ha$ belongs to the
+same coset and has smaller norm since $(\ha,\ha)=2$. Thus $(\mu,\ha)=1$,
+so $\mu=\varpi_i$ with $n_i=1$. Part (ii) gives the desired map.
+
+(iv) For $m_i>0$ the morphism from the minimal resolution to the normalised
+graph of $f_i$ is constant on every fibre contracted by the graph of $f$,
+hence descends as in Theorem~\ref{thm:factor}. Apply Proposition~\ref{prop:additive},
+since $\mathrm{wt}(f)=\sum m_i\varpi_i$ means
+$h^*\OO(1)\cong\bigotimes_i\cL_i^{\otimes m_i}$.
+\end{proof}
+
+\begin{example}
+For $E_8$ one has $P=Q$, so $P_X=P$ for every $E_8$ germ. There are no linear type maps, but there are
+exactly eight minimally resolved QLT classes, of ranks $n_j=2,3,4,6,5,4,3,2$. Their thresholds are
+$1/\max_j(\varpi_i,\varpi_j)$. For the maximal ideal map ($i=8$) this is $\frac16$.
+\end{example}
+
+\begin{remark}[Comparison with reconstruction algebras]
+Over a complete rational surface singularity the bundles of fundamental
+multidegree are the elementary bundles in Van den Bergh's description
+\cite[Prop.~3.5.4]{VdB}. See also \cite{Wem} for the relation to special
+Cohen--Macaulay modules and reconstruction algebras.
+The intersection calculation of \S\ref{sec:smooth} requires a regular base.
+Even the $A_1$ example there rules out applying the same inverse intersection
+matrix formula to arbitrary Du Val sources.
+\end{remark}
+
+\section{Linear type in higher dimensions}\label{sec:higher}
+
+\subsection{Linear type forces a normal graph}
+
+\begin{lemma}\label{lem:normalgraph}
+Let $X$ be a normal variety, $f\colon X\ratmap\PP^n$ and $x\in X$, and let $Y\subseteq X\times\PP^n$
+be the closure of the graph of $f$, with normalisation $\nu\colon\Yn\to Y$. If $f$ is linear type at
+$x$, then $\nu$ is an isomorphism near $Y_x$, and $Y_x\subseteq\{x\}\times\PP^n$ is a linear subspace,
+scheme-theoretically.
+\end{lemma}
+\begin{proof}
+$q|_{\Yn_x}\colon\Yn_x\to\PP^n$ is a closed immersion onto a linear subspace and factors through
+$\Yn_x\to Y_x$, which is therefore a closed immersion. Let $\cF$ be the cokernel of
+$\OO_Y\to\nu_*\OO_{\Yn}$. Since $\nu$ is affine, $\cF|_{Y_x}$ is the cokernel of
+$\OO_{Y_x}\to\nu_*\OO_{\Yn_x}$, which is zero. By Nakayama's lemma $\cF_y=0$ for all $y\in Y_x$, so
+$\nu$ is an isomorphism near $Y_x$ and $Y_x=\Yn_x$.
+\end{proof}
+
+\subsection{The normal form}
+Let $x\in X$ be a normal variety of dimension $d\ge2$ and $f$ a map with $x$ as its only indeterminacy
+point near $x$, such that $f^*H$ is Cartier at $x$. Trivialising $\OO_X(f^*H)$ near $x$, we write
+$f=(f_0:\dots:f_n)$ with $f_i\in\OO_X$ having no common divisor \B{\S3.9}. The \emph{base ideal}
+$\fa=(f_0,\dots,f_n)\subseteq\OO_X$ is cosupported at $x$ near $x$, since by normality an ideal
+generated by sections without common divisor is invertible at a point only if it is trivial there.
+The graph of $f$ is $\Bl_\fa X$. Recall two facts for a parameter ideal
+$\fq=(g_1,\ldots,g_d)$ in a Cohen--Macaulay local ring $R$.
+For a regular sequence the graded ring $\operatorname{gr}_\fq R$ is polynomial
+over $R/\fq$, so the fibre cone $\bigoplus_{n\ge0}\fq^n/\m\fq^n$ is polynomial
+over $k$. The $g_1$-chart has presentation
+$R[T_2,\ldots,T_d]/(g_1T_i-g_i)_{i=2}^d$. Indeed, after inverting $g_1$ the
+presentation is clear. The displayed relations followed by $g_1$ form a regular
+sequence locally above $\fq$, by the height criterion in a Cohen--Macaulay ring.
+Thus $g_1$ remains a nonzerodivisor modulo the relations and the presentation
+has no $g_1$-torsion.
+
+\begin{theorem}\label{thm:goto}
+Let $x\in X$ be a normal Cohen--Macaulay variety of dimension $d\ge2$ and $f$ a map with $x$ as its
+only indeterminacy point near $x$ and $f^*H$ Cartier at $x$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $f$ is linear type at $x$.
+\item $X$ is smooth at $x$ and $\fa_x=(z_1,\dots,z_{d-1},z_d^m)$ for a regular system of parameters
+$z_1,\dots,z_d$ of $\OO_{X,x}$ and some $m\ge1$.
+\end{enumerate}
+In this case the graph is normal near its fibre over $x$, and this fibre is $\PP^{d-1}$.
+\end{theorem}
+\begin{proof}
+Write $R=\OO_{X,x}$ and $\m=\m_x$. Since blowing up commutes with flat base change, we may compute
+the graph over $\Spec R$.
+
+$(1)\Rightarrow(2)$. \emph{Step 1.} By Lemma~\ref{lem:normalgraph}, $Y=\Bl_\fa X$ is normal near $Y_x$
+and $Y_x\cong\PP^l$ is linear in $\PP^n$. Since $\fa_x$ is $\m$-primary, its analytic spread is $d$,
+so $\dim Y_x=d-1$ and $l=d-1$. Equivalently, $\fa\OO_Y$ cuts out a
+nonempty effective Cartier divisor with support exactly $Y_x$, and every component
+of this divisor has dimension $d-1$.
+
+\emph{Step 2. Reduction to a parameter ideal.} Choose a linear projection $\PP^n\ratmap\PP^{d-1}$ whose
+centre is disjoint from $Y_x$. It is given by $d$ linear forms. Let $g_1,\dots,g_d\in\fa$ be the
+corresponding $k$-linear combinations of the $f_i$, and $\fq=(g_1,\dots,g_d)$. The corresponding
+sections of $\OO_Y(1)$ have no common zero on $Y_x$, hence none near $Y_x$, so $\fq\OO_Y=\fa\OO_Y$
+near $Y_x$. By properness the sections generate over a neighbourhood of $x$,
+so $\fq$ is $\m$-primary in $R$. This gives a proper morphism $\psi\colon Y\to Y':=\Bl_\fq X\subseteq X\times\PP^{d-1}$
+which is an isomorphism over $X\setminus\{x\}$. Over $x$, the composite $Y_x\to Y'_x\to\PP^{d-1}$ is
+the restriction of the projection, an isomorphism. Hence $Y_x\to Y'_x$ is a closed immersion. So
+$\psi$ is proper and quasi-finite, hence finite. The cokernel of
+$\OO_{Y'}\to\psi_*\OO_Y$ vanishes after restriction to the closed fibre, by finite
+base change. It vanishes off the fibre too, so Nakayama gives a closed immersion.
+Being birational onto an integral scheme, this closed immersion is an isomorphism.
+
+\emph{Step 3. The generic point of the fibre.} As $R$ is Cohen--Macaulay, $g_1,\dots,g_d$ is a regular
+sequence, and the affine chart $B=R[\fq/g_1]$ of the blowup is $R[T_2,\dots,T_d]/(g_1T_i-g_i)$. The
+ideal $\m B$ is prime with $B/\m B=k[T_2,\dots,T_d]$, and $\m B=\sqrt{g_1B}$ has height one. Since $Y$
+is normal, $B_{\m B}$ is a discrete valuation ring. Now
+\[
+B_{\m B}=R(T)/(g_1T_i-g_i)_{i=2,\dots,d},\qquad R(T):=R[T_2,\dots,T_d]_{\m R[T]},
+\]
+where $R(T)$ is a local ring with residue field $K=k(T_2,\dots,T_d)$ and cotangent space
+$(\m/\m^2)\otimes_kK$. Writing $\bar g$ for the class of $g$ in $\m/\m^2$,
+\[
+1=\operatorname{edim}B_{\m B}=\dim_k(\m/\m^2)-\operatorname{rank}_K\{\bar g_1T_i-\bar g_i\}_{i=2,\dots,d}
+\ \ge\ \dim_k(\m/\m^2)-(d-1)\ \ge\ 1 .
+\]
+So $\dim_k\m/\m^2=d$, i.e. $R$ is regular, and the rank is $d-1$. The vectors $\bar g_1T_i-\bar g_i$
+lie in $\operatorname{span}_k(\bar g_1,\dots,\bar g_d)\otimes_kK$, so this span has dimension $\ge d-1$.
+
+\emph{Step 4.} After a $k$-linear change of the $g_i$, the classes $\bar g_1,\dots,\bar g_{d-1}$ are
+linearly independent, so $z_i:=g_i$ $(i<d)$ are part of a regular system of parameters. The ring
+$\bar R=R/(z_1,\dots,z_{d-1})$ is a discrete valuation ring in which $g_d\ne0$ (as $\fq$ is
+$\m$-primary), so $g_d\equiv uz_d^m$ modulo $(z_1,\dots,z_{d-1})$ for a parameter $z_d$ and a unit
+$u$. Thus $\fq_x=(z_1,\dots,z_{d-1},z_d^m)$.
+
+\emph{Step 5. Equality of ideals.} Since $Y$ is normal and $\fa\OO_Y=\fq\OO_Y$, $\fa_x$ lies in the integral
+closure $\bar\fq_x$. And $\fq_x$ is integrally closed: if $z$ is integral over $\fq_x$, its image in
+$\bar R$ is integral over $(z_d^m)$, hence lies in it, so $z\in\fq_x$.
+
+$(2)\Rightarrow(1)$. Set $g_i=z_i$ for $i<d$ and $g_d=z_d^m$.
+These generators of $\fa_x$ form a regular sequence. The
+charts $R[T]/(g_jT_i-g_i)$ of $Y=\Bl_\fa X$ are complete intersections, so $Y$ is Cohen--Macaulay. The
+fibre cone of $\fa_x$ is a polynomial ring in $d$ variables, so
+$(Y_x,\OO_Y(1)|_{Y_x})\cong(\PP^{d-1},\OO(1))$. The only codimension one point of $Y$ over $x$ is the
+generic point of $Y_x$, and the computation of Step~3 shows that $Y$ is regular there, because the
+vectors $\bar g_1T_i-\bar g_i$ ($1<i<d$) and $\bar g_1T_d-\bar g_d$ are linearly independent over $K$.
+By Serre's criterion $Y$ is normal near $Y_x$, and $f$ is linear type.
+\end{proof}
+
+\begin{remark}
+The parameter-ideal step is related to Goto's theorem on integrally closed
+complete intersections \cite{Go}. Our argument derives the normal form from the
+generic local ring of the exceptional divisor. In dimension two compare \B{Thm.~9.10}.
+The isolated-base-point hypothesis matters, as seen from $(x:y)$ on $\A^3$,
+whose graph is the blowup of a line.
+\end{remark}
+
+\subsection{Threshold characterisations}
+Let $X$ be smooth of dimension $d\ge2$, $f$ a map with $x$ as its only indeterminacy point near $x$, and
+$\fa$ its primitive base ideal, so $\lambda_x(f)=\lct_x(\fa)$ \B{Rem.~6.3}. Let
+$\lambda^1_x(f)=\sup\{t:\mld_x(X,\fa^t)\ge1\}$ be the generalised canonical threshold. Blowing up $x$
+gives
+\[
+\lambda_x(f)\le\frac d{\ord_x(\fa)},\qquad\lambda^1_x(f)\le\frac{d-1}{\ord_x(\fa)},\qquad
+\ord_x(\fa)=\mu_x(f^*H).
+\]
+
+\begin{lemma}[The number of linear terms]\label{lem:restrict}
+Let $X$ be smooth of dimension $d\ge2$ and let $\fa_x\subset R=\OO_{X,x}$
+be $\m$-primary. Set $s=\dim_k((\fa_x+\m^2)/\m^2)$. If $s\le d-2$, then
+\[
+ \lct_x(\fa)\le\frac{d+s}{2}\le d-1,\qquad
+ \lambda_x^1(f)\le\frac{d+s-1}{2}<d-1
+\]
+where the second assertion is for a map with primitive ideal $\fa$.
+\end{lemma}
+\begin{proof}
+Choose $z_1,\dots,z_s\in\fa_x$ inducing a basis of the indicated subspace,
+and extend them to regular parameters. Then
+$\fa_x\subseteq (z_1,\dots,z_s)+\m^2$.
+Give weight two to $z_1,\dots,z_s$ and weight one to the other parameters.
+The corresponding divisorial valuation has log discrepancy $d+s$ and
+order at least two on $\fa_x$. For an explicit construction, blow up $x$.
+If $s=0$ take the exceptional divisor. Otherwise blow up the linear subspace
+$z_1=\dots=z_s=0$ in the first exceptional $\PP^{d-1}$, using homogeneous
+tangent coordinates. Its codimension in the first blowup is $s+1$.
+At its generic point the new divisor adds one to the orders of the first $s$
+parameters, and its relative canonical coefficient over $X$ is $(d-1)+s$.
+Testing log discrepancies against zero and one gives the two bounds.
+\end{proof}
+
+\begin{theorem}\label{thm:thresholds}
+Let $X$ be smooth of dimension $d\ge2$ and $f$ a map with $x$ as its only indeterminacy point near
+$x$, with primitive base ideal $\fa$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $f$ is linear type at $x$.
+\item $\fa_x=(z_1,\dots,z_{d-1},z_d^m)$ for a regular system of parameters of $\OO_{X,x}$.
+\item $\lambda_x(f)>d-1$.
+\item $\cJ(\fa^{d-1})=\OO_X$ near $x$.
+\item $\lambda^1_x(f)=d-1$, the largest possible value.
+\end{enumerate}
+In this case $\lambda_x(f)=d-1+\frac1m$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:goto} gives $(1)\Leftrightarrow(2)$, and the definition of the
+log canonical threshold in terms of multiplier ideals gives $(3)\Leftrightarrow(4)$.
+By Lemma~\ref{lem:restrict}, either (3) or (5) forces $s\ge d-1$. In this case
+choose $d-1$ parameters in $\fa_x$. Modulo them the remaining ideal in a DVR
+is $(z_d^m)$ for some $m\ge1$, proving (2).
+
+Assume (2). For any prime divisor $E$ centred at $x$ set
+$w_i=\ord_E(z_i)$ and $a=\ord_E(\fa)=\min(w_1,\ldots,w_{d-1},mw_d)$.
+Log canonicity of the coordinate hyperplanes with coefficient one gives
+\[
+ A_X(E)\ge\sum_i w_i\ge (d-1)a+w_d,\qquad w_d\ge\max\{1,a/m\}.
+\]
+Thus $A_X(E)/a\ge d-1+1/m$ and $(A_X(E)-1)/a\ge d-1$.
+The primitive monomial valuation of weights $(m,\dots,m,1)$ attains both bounds.
+In the $z_d$-chart it is obtained by $m$ successive point blowups along
+the strict transform of the smooth curve $z_1=\cdots=z_{d-1}=0$.
+Its order on $\fa$ is $m$ and the coefficient in the relative canonical
+divisor is $m(d-1)$. This proves (3), (5) and the threshold formula.
+\end{proof}
+
+\begin{remark}
+Smoothness of a general $f^*H$ is necessary but not sufficient when $d\ge3$: for $f=(x:y^b:z^b)$ on
+$\A^3$, $b\ge2$, the normalised graph is the weighted blowup with weights $(b,1,1)$, its fibre is
+$\PP(b,1,1)$ with $\OO_{\Yn}(1)$ restricting to $\OO(b)$, $\delta=b$, and $\lambda=1+\frac2b\le2$.
+Indeed, the monomial inequality $bi+j+k\ge nb$ gives
+$\overline{(x,y^b,z^b)^n}=(x,(y,z)^b)^n$ by the Newton polyhedron criterion.
+The fibre cone of this normal filtration is a polynomial extension by the class
+of $x$ of the $b$-th Veronese ring of $k[y,z]$. Its degree-$n$ part has dimension
+$\sum_{a=0}^n(ba+1)$, giving degree $b$. The primitive normal $(b,1,1)$ gives
+the stated threshold by \B{Prop.~6.6}.
+This is the phenomenon noted in \B{\S11.1}.
+\end{remark}
+
+\subsection{Cohomology}
+
+\begin{proposition}\label{prop:duald}
+Let $X$ be smooth of dimension $d\ge2$, $\fa\subseteq\OO_X$ an ideal cosupported at $x$,
+$\phi\colon W\to X$ a log resolution with $\fa\cdot\OO_W=\OO_W(-F)$, and $j\ge1$. Then near $x$,
+$R^i\phi_*\OO_W(jF)=0$ for $0<i<d-1$ and
+\[
+R^{d-1}\phi_*\OO_W(jF)\cong\sExt^d_{\OO_X}\bigl(\OO_X/\cJ(\fa^j),\OO_X\bigr),
+\]
+the local dual of $\OO_X/\cJ(\fa^j)$.
+\end{proposition}
+\begin{proof}
+As in Theorem~\ref{thm:D}: by Grothendieck duality and local vanishing,
+$R\phi_*\OO_W(jF)\cong R\sHom(\cJ(\fa^j),\OO_X)$ near $x$, and
+$\sExt^i(\cJ(\fa^j),\OO_X)\cong\sExt^{i+1}(\OO_X/\cJ(\fa^j),\OO_X)$ for $i\ge1$, which vanishes unless
+$i+1=d$ because $\OO_X/\cJ(\fa^j)$ has finite support.
+\end{proof}
+
+\begin{corollary}\label{cor:cohd}
+Let $X$ be smooth of dimension $d\ge2$, $f$ a map with $x$ as its only indeterminacy point near $x$, and
+assume $\Yn$ has rational singularities near $\Yn_x$. Then
+\[
+f\text{ is linear type at }x\iff\bigl(R^{d-1}p_*\OO_{\Yn}(-(d-1))\bigr)_x=0 .
+\]
+\end{corollary}
+\begin{proof}
+$R^{d-1}p_*\OO_{\Yn}(-(d-1))\cong R^{d-1}\phi_*\OO_W((d-1)F)$ is dual to $\OO_X/\cJ(\fa^{d-1})$.
+Now apply Theorem~\ref{thm:thresholds}.
+\end{proof}
+For $d=2$ this is Theorem~\ref{thm:C}, where rationality of $\Yn$ is automatic.
+
+\begin{proposition}\label{prop:tiltd}
+Let $X$ be smooth of dimension $d\ge2$ and $f$ linear type at $x$, with $\fa_x=(z_1,\dots,z_{d-1},z_d^m)$
+as in Theorem~\ref{thm:goto}, and $Y=\Bl_\fa X$. Near $x$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $R^ip_*\OO_Y(j)=0$ for all $i>0$ and $j\ge-(d-1)$.
+\item $\bigoplus_{j=0}^{d-1}\OO_Y(j)$ is a tilting bundle over $X$.
+\item $R^{d-1}p_*\OO_Y(-d)\cong\OO_X/\fa$, of length $m$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Choose the regular parameters of the normal form as \'etale coordinates on
+a neighbourhood of $x$. Blowups and the relevant higher direct images commute
+with this flat base change. We may therefore compute (i) and (iii) for
+$X=\A^d$ and $\fa=(z_1,\ldots,z_{d-1},z_d^m)$.
+
+Consider the finite flat map $v\colon\A_z^d\to\A_w^d$ given by
+$w_i=z_i$ for $i<d$ and $w_d=z_d^m$. Write $P=\Bl_0\A_w^d$.
+Then $Y=P\times_{\A_w^d}\A_z^d$ and $\OO_Y(1)$ is the pullback of $\OO_P(1)$.
+The projection $P\to\PP^{d-1}$ realises $P$ as the total space of $\OO(-1)$.
+Consequently
+\[
+ H^i(P,\OO_P(j))=\bigoplus_{a\ge0}H^i(\PP^{d-1},\OO(j+a)).
+\]
+For $i>0$ this vanishes for $j\ge1-d$. At $j=-d$ only $a=0$ contributes
+to $H^{d-1}$, giving one copy of $k$ annihilated by all $w_i$, since
+multiplication by $w_i$ raises $a$. Flat base change gives
+$k\otimes_{k[w]}k[z]=k[z]/(z_1,\dots,z_{d-1},z_d^m)$ as a module.
+This proves (i) and (iii).
+
+For (ii), all higher Ext groups between the indicated summands vanish by (i).
+The $d$ generating sections of $\OO_Y(1)$ have no common zero. Their exact
+Koszul complex and its twists show that the thick subcategory generated
+by any $d$ consecutive powers contains every integral power, by induction in
+both directions. The powers generate $\Dqc$ over an affine base by relative
+ampleness, as in Theorem~\ref{thm:B}.
+\end{proof}
+
+\subsection{The converse from the Koszul complex}
+
+\begin{theorem}[Tilting criterion]\label{thm:koszul}
+Under the hypotheses of Theorem~\ref{thm:goto}, put $L=\OO_{\Yn}(1)$.
+The following conditions are equivalent near $x$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The map is linear type.
+\item $\bigoplus_{j=0}^{d-1}L^j$ is a tilting bundle.
+\item $R^ip_*L^{-j}=0$ for every $i>0$ and $0\le j\le d-1$.
+\end{enumerate}
+No rationality hypothesis on the normalised graph is needed.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:goto} and Proposition~\ref{prop:tiltd} give (i) $\Rightarrow$ (ii).
+The vanishings in (iii) are among the higher Ext vanishings in (ii).
+
+Assume (iii) and work over $\Spec R$ with $R=\OO_{X,x}$.
+The tautological inclusion $L=\fa\OO_{\Yn}\subseteq\OO_{\Yn}$ embeds
+$S_n=H^0(\Yn,L^n)$ into $R$ for every $n\ge0$, with $S_0=R$.
+The closed fibre has dimension $d-1$ since it is supported on the Cartier
+divisor cut out by $\fa$. Choose $d$ linear combinations $g_1,\ldots,g_d$
+of the original coordinates without a common zero as sections of $L$ on the
+closed fibre. This is possible by base point freeness and the dimension
+bound. Properness over the local base shows that they generate $L$ everywhere.
+Set $\fq=(g_1,\dots,g_d)\subseteq\fa_x$. For $n\ge1$ the twisted Koszul
+complex is exact:
+\[
+ 0\to L^{n-d}\to (L^{n-d+1})^{\oplus d}\to\cdots
+ \to (L^{n-1})^{\oplus d}\xrightarrow{(g_1,\dots,g_d)}L^n\to0 .
+\]
+For $n=1$ all terms preceding $L$ are acyclic for global sections by (iii).
+An acyclic resolution therefore computes $R\Gamma(L)$ by a complex in
+nonpositive degrees. It follows that $H^{>0}(L)=0$ and the rightmost map
+is surjective on sections. Inductively the same argument works for each $n$,
+since the preceding powers range from $n-d$ to $n-1$. Thus
+\[
+ S_n=\fq S_{n-1}=\fq^n .
+\]
+In particular $\fq\subseteq\fa_x\subseteq S_1=\fq$, so $\fa_x=\fq$.
+The graded section ring is the Rees algebra of $\fa_x$. Relative ampleness
+identifies $\Yn$ with its Proj over $R$ (see \cite[Tag 01Q1]{Stacks}, using
+properness). The identification respects $L$ because the algebra is generated
+in degree one. The $\m$-primary ideal $\fq$ is a parameter ideal in a
+Cohen--Macaulay ring, hence is generated by a regular sequence. Its fibre cone
+is a polynomial ring in $d$ variables, so the closed polarised fibre is
+$(\PP^{d-1},\OO(1))$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:koszul} uses a range of vanishings.
+Corollary~\ref{cor:cohd} tests one top direct image under an additional
+rationality hypothesis. The Koszul argument does not deduce the range
+from that single vanishing.
+\end{remark}
+
+\subsection{Threefolds with one-dimensional fibres}\label{sec:threefolds}
+Corollary~\ref{cor:lt} applies to any map on a threefold with $\dim\Yn_x=1$ and
+$R^1p_*\OO_{\Yn}=0$ near $x$.
+
+\begin{example}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{The node.} On $X=\{xy=zw\}\subseteq\A^4$ take $f=(x:z)=(w:y)$.
+Writing $[s:t]$ for the target coordinates gives the graph equations
+$xt=zs$ and $wt=ys$. Each standard chart is affine three-space.
+This small resolution has fibre $(\PP^1,\OO(1))$ over the origin, hence
+$\delta=1$. The pullback $f^*H$ is not $\Q$-Cartier. Otherwise its pullback
+to this small resolution would coincide with $q^*H$ since there are no
+exceptional divisors, contradicting degree one on the contracted curve.
+The bundle $\OO\oplus\OO(1)$ is tilting by Theorem~\ref{thm:C}, since the
+node is a rational singularity.
+\item \emph{Flopping contractions.} Let $p\colon Y\to X$ be a flopping contraction of a smooth
+threefold with $Rp_*\OO_Y=\OO_X$ and sole exceptional curve $C$ over $x$, and $\cL$ a globally generated $p$-ample
+line bundle with $\cL\cdot C=1$. The morphism given by $p$ and generating sections of $\cL$ is finite onto its image because $\cL$ is relatively ample. Thus $Y$ is the normalised graph. For this map, $\delta=\ell$, the length of $\OO_{Y_x}$
+at the generic point of $C$ (Koll\'ar's length), and $\rk\cM_f=\ell$ by Theorem~\ref{thm:B}. Here $\cA_f$ is
+Van den Bergh's algebra and $\Acon(f)$ is the Donovan--Wemyss contraction algebra. By
+Theorem~\ref{thm:delta1}, $f$ is linear type iff $\ell=1$. The existence of such a degree-one
+line bundle is an additional hypothesis on the chosen neighbourhood.
+\end{enumerate}
+\end{example}
+
+\subsection{No direct analogue of \texorpdfstring{$\delta\lambda\le2$}{delta lambda <= 2}}
+In dimension two $\delta_x(f)\lambda_x(f)\le2$ at klt points \B{Thm.~8.2}. In dimension three the
+product is unbounded.
+
+\begin{example}\label{ex:unbounded}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Smooth source.} $f=(x:y^b:z^b)$ on $\A^3$ has $\delta=b$ and $\lambda=1+\frac2b$.
+\item \emph{A maximal ideal map on a klt source.} Let $S$ be the cyclic quotient
+$\frac1b(1,1)$, the cone over the rational normal curve of degree $b$,
+and let $X=S\times\A^1$. For the maximal ideal map at the vertex times zero,
+$\delta=\mu_xX=b$ by \B{Ex.~5.7}. In the quotient presentation the ideal
+pulls back to $((u,v)^b,w)$ on $\A^3$. For weights $\alpha,\beta,\gamma>0$
+the toric log discrepancy function is $\alpha+\beta+\gamma$ and the order is
+$\min(b\alpha,b\beta,\gamma)$. The lattice changes under the quotient, but the
+rational rays and the ratio are unchanged. Thus by \B{Prop.~6.6}
+\[
+ \lambda=\min_{\alpha,\beta,\gamma>0}
+ \frac{\alpha+\beta+\gamma}{\min(b\alpha,b\beta,\gamma)}
+ =1+\frac2b,
+\]
+with equality on the ray $(1,1,b)$. This gives $\delta\lambda=b+2$.
+\end{enumerate}
+\end{example}
+On a smooth $d$-fold the elementary bounds are $\lambda\cdot\mu_x(f^*H)\le d$ and
+$\lambda^1\cdot\mu_x(f^*H)\le d-1$. For $d=2$ the second is an equality \B{Lemma~9.2}.
+
+\section{Factorisation in arbitrary dimension}\label{sec:higherfactor}
+
+Let $X=\Spec R$, where $R=\OO_{X,x}$ is the local ring of a normal
+variety at a closed point. We also write $x$ for its closed point. Write $\mathcal R(X)$ for the classes of rational maps to
+projective spaces under equivalence of normalised polarised graphs over
+$X$. The product is the Segre product of \S\ref{sec:QLT}. All maps
+regular at $x$ represent the identity, since $\Pic(X)=0$.
+A nonidentity class is \emph{elementary} if in any factorisation into
+two classes one is the identity. We use \emph{atom} for the corresponding
+monoid notion. Factorisations are counted up to the order and equivalence
+of their factors. We omit identity factors. A finite list of maps,
+line bundles and isomorphisms over the local base spreads out after
+shrinking around $x$.
+
+We give two descriptions of the factors of $f$. One decomposes the
+line bundle on the graph of $f$ using generated linear systems. The
+other factors the integral closure of the coordinate ideal. The first
+explains which contractions occur, and the second gives a finite list
+of candidates on a smooth source.
+
+\subsection{Linear systems on a fixed model}\label{ss:gensystems}
+
+Let $p\colon W\to X$ be projective and birational, with $W$ normal. Set
+\[
+ \mathcal G(W/X)=
+ \{[\mathcal H]\in\Pic(W):p^*p_*\mathcal H\longrightarrow\mathcal H
+      \text{ is surjective}\}.
+\]
+It is a monoid under tensor product. No quotient by line bundles from
+$X$ is needed because the base is local. Write $(Y_f,L_f)$ for the normalised
+polarised graph of $f$. If $W$ dominates $Y_f$, denote the pullback of
+$L_f$ to $W$ by $L_{f,W}$.
+
+\begin{theorem}[Factorisation by linear systems]\label{thm:genfactor}
+The classes whose graphs are dominated by $W$ form a submonoid of
+$\mathcal R(X)$, closed under taking factors. The map
+\[
+ [f]\longmapsto[L_{f,W}]
+\]
+identifies this submonoid with $\mathcal G(W/X)$. In particular the
+factorisations of $[f]$ into $r$ nonidentity classes correspond exactly
+to decompositions
+\begin{equation}\label{eq:tensorhigher}
+ L_f\simeq \mathcal H_1\otimes\cdots\otimes\mathcal H_r,\qquad
+ [\mathcal H_i]\in\mathcal G(Y_f/X),\quad\mathcal H_i\not\simeq\OO_{Y_f}.
+\end{equation}
+Every class has a factorisation into elementary classes.
+\end{theorem}
+
+\begin{proof}
+\emph{From a linear system to a factor.}
+Choose a finite-dimensional generating space
+$V\subset H^0(W,\mathcal H)$. The morphism to $X\times\PP(V^\vee)$
+restricts over a dense open of $X$ to the graph of a rational map $g$.
+Its image is the closure of this graph, and its Stein factorisation is
+\[
+ W\xrightarrow{h} Y_g\longrightarrow X\times\PP(V^\vee).
+\]
+Indeed the intermediate variety is normal and finite birational over the
+graph. We have $h_*\OO_W=\OO_{Y_g}$ and $\mathcal H=h^*L_g$.
+If $p_g\colon Y_g\to X$ is the projection, then
+$p_*\mathcal H^n=p_{g*}L_g^n$ for every $n\ge0$. Since $L_g$ is relatively
+ample, the relative Proj of this section algebra recovers $Y_g$.
+The polarisation on it is uniquely determined by its pullback $\mathcal H$,
+by the projection formula. This proves independence of $V$ and injectivity
+of the displayed map. In particular the trivial line bundle gives precisely
+the identity class.
+
+\emph{Products and projections.}
+On a common normal model the products of generating sections of
+$\mathcal H_1$ and $\mathcal H_2$ span a generating system for
+$\mathcal H_1\otimes\mathcal H_2$. Its map is the Segre product. Thus
+the product depends only on the two classes, since any finite list of
+graphs admits a common normal model. Conversely the closed Segre embedding
+identifies the ordinary product graph with the graph of the tuple in
+the product of the targets. Projection followed by the universal property
+of normalisation gives morphisms $Y_{g_1\otimes g_2}\to Y_{g_i}$.
+A model dominating the product therefore dominates both factors. This
+proves closure under taking factors and gives \eqref{eq:tensorhigher}.
+In particular the product of the generating systems can differ from
+the original coordinate space of $f$. For instance, $(x^2:y^2)$ and
+$(x:y)^{\otimes2}$ are equivalent on the plane. The second system
+also contains $xy$, which is absent from the first.
+
+\emph{Termination.}
+Fix a relatively very ample line bundle $\mathcal A$ on $W$. For a
+generated $\mathcal H$ put
+\[
+ w_{\mathcal A}(\mathcal H)=
+ \sum_{\substack{Z\ \mathrm{component\ of}\ (W_x)_{\rm red}\\ \dim Z>0}}
+ c_1(\mathcal H)c_1(\mathcal A)^{\dim Z-1}\cdot[Z].
+\]
+This is additive and nonnegative. A component with positive-dimensional
+image under the chosen linear system gives a positive summand, by
+intersecting a general hyperplane pullback with powers of $\mathcal A$.
+If the sum vanishes, the entire closed fibre has finite image. Choose a
+hyperplane avoiding that image. Its section trivialises $\mathcal H$ on
+a neighbourhood of the fibre, hence everywhere by properness over the
+local base. Thus each nontrivial factor has weight at least one.
+Applying induction on this weight with $W=Y_f$ proves termination.
+\end{proof}
+
+\begin{corollary}\label{cor:atomlinear}
+If the reduced polarised fibre of a singular map is
+$(\PP^l,\OO_{\PP^l}(1))$, the map is elementary.
+On a smooth surface the elementary classes are precisely the QLT classes.
+\end{corollary}
+\begin{proof}
+In a decomposition into two generated bundles the two degrees on a line
+are nonnegative and sum to one. The degree-zero factor restricts trivially
+to the reduction, so the last argument of Theorem~\ref{thm:genfactor}
+trivialises it. On a smooth surface the converse follows from
+Theorem~\ref{thm:factor}.
+\end{proof}
+
+\subsection{Complete ideals and finiteness}\label{ss:idealfactor}
+
+Call an ideal \emph{complete} if it is integrally closed. In the notation
+of Emmy Lewis \cite{Lewis}, let $\mathrm{ic}(R)$ be the monoid of nonzero
+complete ideals with operation
+\[
+ I*J=\overline{IJ}.
+\]
+Identify $I,J$ when $uI=vJ$ for some nonzero $u,v\in R$, and write
+$\mathrm{ice}(R)$ for the quotient. This is the congruence of
+\cite[Thm.~4.11, Def.~4.12 and Rem.~4.13]{Lewis} for a normal domain.
+Lewis proves atomicity of $\mathrm{ic}(R)$ and bounded factorisation for
+regular local rings \cite[Thms.~3.7 and 3.10]{Lewis}. The distinction
+between ideals and their classes matters since a principal ideal gives
+the identity map class.
+
+\begin{theorem}[Factorisation by ideals]\label{thm:idealfactor}
+There is a monoid isomorphism
+\[
+ \mathcal R(X)\ \xrightarrow{\ \sim\ }\ \mathrm{ice}(R),\qquad
+ [(f_0:\cdots:f_N)]\longmapsto [\overline{(f_0,\dots,f_N)}],
+\]
+where the coordinates have been cleared of denominators.
+Under this isomorphism $\mathcal G(W/X)$ corresponds to the classes
+$[I]$ for which $I\OO_W$ is invertible.
+If $R$ is factorial, each class has a unique primitive complete ideal
+representative, meaning one with no common height-one factor.
+\end{theorem}
+\begin{proof}
+For a nonzero coordinate ideal $\fa$ the normalised polarised graph is
+\[
+ Y_{\fa}=\Proj_R\bigoplus_{n\ge0}\overline{\fa^n}t^n,\qquad
+ L_{\fa}=\fa\OO_{Y_{\fa}}.
+\]
+Indeed the graph is the blowup of $\fa$, and the displayed graded
+algebra is the normalisation of its Rees algebra. If $\fa$ becomes
+invertible on a proper normal birational model $W$, then
+\begin{equation}\label{eq:pushcomplete}
+ \overline\fa\,\OO_W=\fa\OO_W,\qquad H^0(W,\fa\OO_W)=\overline\fa.
+\end{equation}
+For the first equality, divide an integral equation by powers of a
+local generator and use normality. For the second, sections are in
+$H^0(W,\OO_W)=R$. Every valuation ring of the fraction field containing
+$R$ has a centre on $W$ by properness. A section belongs to the extended
+ideal there, so the valuative criterion for integral closure applies
+\cite[Thm.~6.8.3]{HS}.
+
+An isomorphism of polarised graphs over $X$ identifies the modules of sections.
+An isomorphism between two nonzero ideals of a domain is multiplication
+by an element of the fraction field, as one sees at the generic point.
+This gives precisely the indicated equivalence. Conversely, integral
+closure preserves the normalised graph with its polarisation, since
+$\overline{(\overline\fa)^n}=\overline{\fa^n}$ and
+\eqref{eq:pushcomplete} holds. Rescaling an ideal gives the same
+polarised graph. Every nonzero ideal is a coordinate ideal and Segre
+products multiply coordinate ideals. This proves the isomorphism.
+
+By the universal property of the blowup and normality of $W$, domination
+of $Y_I$ is equivalent to invertibility of $I\OO_W$. Finally, on a
+factorial base divide by the greatest common divisor of the generators.
+This preserves completeness by scaling. A fraction relating two
+primitive ideals has order zero at every height-one prime, hence is a
+unit. This proves uniqueness.
+\end{proof}
+
+\begin{corollary}[Finitely many factorisations]\label{cor:finitefactor}
+Suppose $R$ is regular and $I$ is the primitive complete ideal of $f$.
+Every factorisation of $[f]$ into nonidentity classes has length at most
+$\ord_{\m}(I)$. There are only finitely many such factorisations, even
+if the base locus is not isolated. More precisely, write
+\[
+ I\OO_{Y_f}=\OO_{Y_f}(-D),\qquad D=\sum_{j=1}^s d_j E_j
+\]
+with $E_j$ distinct prime divisors. The number of distinct factor
+classes of $[f]$, including the identity and $[f]$, is at most
+$\prod_{j=1}^s(d_j+1)$.
+\end{corollary}
+\begin{proof}
+Regular local rings are factorial. Products followed by integral closure
+preserve primitivity, as is seen at the height-one primes. Thus a
+factorisation gives an equality $I=I_1*\cdots*I_r$ of primitive ideals.
+The $\m$-adic order is a valuation since $\operatorname{gr}_{\m}R$
+is a polynomial ring. It is unchanged by integral closure and additive
+on products. This gives the length bound as in \cite[Thm.~3.10]{Lewis}.
+
+For finiteness, Theorems~\ref{thm:genfactor} and~\ref{thm:idealfactor}
+put every $I_i$ on $Y_f$ as an invertible ideal $\OO_{Y_f}(-D_i)$ with
+$D_i\ge0$. By \eqref{eq:pushcomplete}, $D=\sum_i D_i$ as divisors.
+Each coefficient of $D_i$ therefore lies between zero and the corresponding
+$d_j$. The divisor determines $I_i$ by \eqref{eq:pushcomplete}. This
+bounds the number of choices of a factor, and the length bound now
+gives finiteness of the factorisations.
+\end{proof}
+
+\begin{remark}\label{rem:isolatedfactor}
+For an isolated base point on a smooth source the nontrivial primitive
+factors are all $\m$-primary, since each factor is the unit ideal
+wherever the product is. Conversely every factor of an $\m$-primary
+ideal in $\mathrm{ic}(R)$ is $\m$-primary or the unit ideal. In this
+case elementary classes correspond to $*$-irreducible complete ideals.
+The finiteness above concerns a single class. It makes no assertion of
+finite generation for $\mathcal G(W/X)$ on an arbitrary model.
+\end{remark}
+
+\begin{example}[Unbounded degree of elementary factors]\label{ex:weightedatom}
+On $\A^3$ the map $(x:y^b:z^b)$, $b\ge2$, has a primitive base
+ideal of order one.
+The map is elementary by Corollary~\ref{cor:finitefactor}. As computed
+after Theorem~\ref{thm:thresholds}, the polarised fibre is
+$(\PP(b,1,1),\OO(b))$, of degree $b$. Thus even irreducible elementary
+fibres in dimension three can have arbitrarily large degree.
+\end{example}
+
+\subsection{The three-point blowup and failure of uniqueness}\label{ss:threepoints}
+
+The three-variable identity below is due to Craig Huneke, as recorded
+by Lipman \cite[Eq.~(0.1)]{LipC} and recalled in
+\cite[Ex.~3.12]{Lewis}. We describe its common polarised graph,
+determine all its elementary factors and count all factorisations of
+its powers. The same geometry works at an isolated base point in every
+dimension $d\ge3$.
+
+Let $R=k[x_1,\ldots,x_d]_{(x_1,\ldots,x_d)}$ and $X=\Spec R$. Blow up
+the origin and then the three coordinate points $p_1,p_2,p_3$ on the
+first exceptional $\PP^{d-1}$. On the resulting model $p\colon W\to X$
+write $E^*$ for the total transform of the first exceptional divisor,
+$S$ for its strict transform and $F_i$ for the three new divisors.
+Then
+\[
+ S=\Bl_{p_1,p_2,p_3}\PP^{d-1},\qquad F_i\simeq\PP^{d-1},\qquad
+ \m\OO_W=\OO_W(-E^*),\qquad E^*=S+F_1+F_2+F_3.
+\]
+We write the Picard group additively, using the coordinates
+\[
+ (a;b_1,b_2,b_3)=\OO_W\bigl(-aE^*-\textstyle\sum_i b_iF_i\bigr).
+\]
+These form integral coordinates since each point blowup adds one
+exceptional generator and $\Pic(X)=0$. Let $\mathbf e_i$ be the
+standard basis of $\Z^3$.
+
+\begin{theorem}[All elementary factors on the three-point model]\label{thm:fiveatoms}
+The monoid $\mathcal G(W/X)$ consists exactly of the integer vectors
+\begin{equation}\label{eq:nefthree}
+ b_i\ge0,\qquad a\ge b_i+b_j\quad(i\ne j).
+\end{equation}
+It has five atoms, with the following primitive complete ideals.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Class & Coordinates & Ideal\\
+\midrule
+$A_0$ & $(1;0,0,0)$ & $\m$\\
+$A_i$, $1\le i\le3$ & $(1;\mathbf e_i)$ &
+ $P_i=(x_i^2,\ x_j\ (j\ne i))$\\
+$B$ & $(2;1,1,1)$ &
+ $J=(x_jx_k:\ 1\le j<k\le d)+(x_4^2,\dots,x_d^2)+\m^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle summand in $J$ is zero when $d=3$. All relations among
+the atoms are generated by
+\begin{equation}\label{eq:relation}
+ A_0+B=A_1+A_2+A_3 .
+\end{equation}
+For $m\ge1$ the class $(3m;m,m,m)$ has precisely $m+1$ elementary
+factorisations, one of each length $2m,2m+1,\ldots,3m$.
+These are all the factorisations into elementary classes in $\mathcal R(X)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessary inequalities.}
+On $F_i$ the restriction is $\OO_{\PP^{d-1}}(b_i)$.
+On $S$ it has class $ah-\sum b_i e_i$, where $h$ is the pullback of a
+hyperplane and $e_i=S\cap F_i$ are the exceptional divisors of $S$.
+A generated bundle has nonnegative degree on every curve. Lines in the
+$F_i$ and the strict transforms in $S$ of the lines joining $p_i$ to
+$p_j$ give \eqref{eq:nefthree}.
+
+\emph{Five generating systems.}
+The maximal ideal gives $A_0$. On the $x_i$-chart of the first blowup
+write $x_j=x_i u_j$ for $j\ne i$. Dividing the transform of $P_i$ by
+$x_i$ gives $(x_i,u_j\ (j\ne i))$, the ideal of $p_i$, and there is no
+other residual base point. Similarly the quadrics in $J$ vanish on the
+first exceptional space exactly at the three coordinate points.
+At each $p_i$ division by $x_i^2$ leaves the ideal $(x_i,u_j\ (j\ne i))$,
+using $x_i^3$ and $x_ix_j$. Blowing up the three points thus gives the
+generated bundles $A_i$ and $B$.
+
+To check completeness, the valuation along $S$ is ordinary order, and the valuation along $F_i$ has weight one on $x_i$ and two on
+the other variables. These monomial valuations test sections term by
+term, since distinct monomials remain distinct in the blowup chart.
+For $A_i$ the conditions exclude just $x_i$ among linear terms.
+For $B$ they require order at least two and exclude exactly
+$x_1^2,x_2^2,x_3^2$ among quadratic monomials. Thus the listed ideals
+are the full ideals of sections, hence complete by \eqref{eq:pushcomplete}.
+
+\emph{Sufficiency and the relation.}
+In an expression $\sum_{i=0}^3 r_i A_i+tB=(a;b_1,b_2,b_3)$, comparison
+of coordinates forces
+\[
+ r_i=b_i-t\quad(1\le i\le3),\qquad r_0=a-b_1-b_2-b_3+t.
+\]
+All multiplicities are nonnegative exactly when
+\begin{equation}\label{eq:interval}
+ \max\{0,b_1+b_2+b_3-a\}\le t\le\min\{b_1,b_2,b_3\}.
+\end{equation}
+This interval contains an integer by \eqref{eq:nefthree}.
+Thus the five classes generate every vector satisfying the inequalities.
+Every nonzero vector has $a\ge1$, so the four with $a=1$ are atoms.
+Two of them cannot sum to $B$, since they occupy at most two of the
+three $b_i$ coordinates. Hence $B$ is also an atom. Increasing $t$ by
+one performs exactly the substitution in \eqref{eq:relation}, and
+\eqref{eq:interval} shows that all expressions are connected by such
+substitutions. For $(3m;m,m,m)$ we have $0\le t\le m$ and length $3m-t$.
+By Theorem~\ref{thm:genfactor}, all the factors of every class under
+consideration occur on $W$. This also rules out additional factorisations
+using nonmonomial systems, up to the stated equivalence.
+\end{proof}
+
+\begin{example}[Two Segre factorisations in dimension three]\label{ex:segrethree}
+Write $x,y,z$ for the three coordinates. The relation is realised by
+the ordinary ideal equality
+\[
+ (x,y,z)(xy,xz,yz,x^3,y^3,z^3)
+ =(x^2,y,z)(x,y^2,z)(x,y,z^2).
+\]
+Both sides are generated by the mixed cubics and the pure fourth powers.
+Thus we obtain the following equivalence of rational maps,
+\[
+ \boxed{\begin{aligned}
+ &(x:y:z)\otimes(xy:xz:yz:x^3:y^3:z^3)\\
+ &\hspace{16mm}\sim (x^2:y:z)\otimes(x:y^2:z)\otimes(x:y:z^2).
+ \end{aligned}}
+\]
+The two sides have respectively two and three elementary factors.
+Their common polarisation $(3;1,1,1)=A_0+B$ is relatively ample on $W$.
+Indeed $A_0$ has positive degree on every curve in $S$ whose image in
+$\PP^2$ is a curve, and $B$ has positive degree on every curve contained
+in any $F_i$. Both classes are generated. Hence the product morphism
+contracts no curve and is finite onto its image. Its normalised graph
+is $W$. The same argument works in all dimensions $d\ge3$ above.
+\end{example}
+
+\subsection{What happens to the exceptional fibre}\label{ss:elementaryfibre}
+
+\begin{proposition}\label{prop:fourcomponents}
+In dimension three the elementary class $B$ has four irreducible
+components in its reduced fibre. Each is a projective plane with the
+hyperplane polarisation. Its fibre degree is four.
+\end{proposition}
+\begin{proof}
+The morphism from $W$ defined by the six displayed generators of $J$
+restricts on $S$ to the resolution of the quadratic plane transformation
+$(x:y:z)\mapsto(xy:xz:yz)$. This is birational onto a coordinate plane.
+On $F_1$ the first-order generators in the chart at $p_1$ come from
+$xy,xz,x^3$, giving an isomorphism onto a second coordinate plane.
+On $F_2,F_3$ the triples are $xy,yz,y^3$ and $xz,yz,z^3$. Thus the four
+images are distinct planes.
+
+Let $W\to Y_B$ be the contraction to the normalised graph. The induced
+finite map from each reduced image in $Y_B$ to its coordinate plane
+is birational, hence an isomorphism by normality of the plane. These
+images exhaust the fibre since $W\to Y_B$ is proper and surjective.
+The morphism is an isomorphism at the generic point of every prime
+divisor on $Y_B$, so all four generic multiplicities equal one by the
+formula for $E^*$. Their degrees therefore sum to four.
+\end{proof}
+
+More generally the component degrees of a generated class $H=(a;b_1,b_2,b_3)$
+on $W$ are
+\[
+ \begin{array}{ll}
+ c_1(H)^{d-1}\cdot S=a^{d-1}-\sum_i b_i^{d-1},&
+ c_1(H)^{d-1}\cdot F_i=b_i^{d-1}.
+ \end{array}
+\]
+Indeed $h|_{e_i}$ is trivial, the $e_i$ are disjoint, and the normal bundle
+of $e_i$ in $S$ is $\OO(-1)$. For $H$ nontrivial the sum is the fibre
+degree on its factor graph. The contraction pushes $[W_x]_{d-1}$ to
+the fibre cycle there, since it is an isomorphism at the generic
+points of the surviving divisors. Thus the total degree $a^{d-1}$
+forgets the three integers $b_i$, whereas the component degrees on
+this common model recover them. In dimension three the class $A_0+B$
+has component degrees $(6,1,1,1)$ and total degree nine.
+
+The surface correspondence of Theorem~\ref{thm:factor} consequently has
+two distinct limitations. An elementary factor may retain several
+exceptional components, and even the number of elementary factors of a
+given map may depend on the decomposition. All decompositions here
+are statements about line bundles and their sections. No direct-sum
+splitting of a higher-dimensional tilting bundle is assumed.
+\subsection{Unbounded ratios of factorisation lengths}\label{ss:grids}
+
+For a nonidentity class $u$ on a smooth germ let $\mathsf L(u)$ be the set
+of lengths of its elementary factorisations. By
+Corollary~\ref{cor:finitefactor} the ratio
+$\max\mathsf L(u)/\min\mathsf L(u)$, called the \emph{elasticity} of $u$,
+is finite. The next construction shows that there is no uniform bound
+even at a fixed smooth point.
+
+\begin{theorem}[Grids of points]\label{thm:grid}
+Let $d=r+1\ge3$ and fix the origin of $\A^d$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $t\ge1$ there is an elementary class with isolated base
+point whose reduced fibre has $t^r$ components, each isomorphic to
+$(\PP^r,\OO(1))$ with its induced polarisation.
+\item For every $n\ge1$ there is a class with isolated base point admitting
+elementary factorisations of lengths
+\[
+ 2^r\qquad\text{and}\qquad 1+(2^r-2)n .
+\]
+Consequently the monoid of isolated map classes, with the identity
+adjoined, has infinite elasticity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{The generating system.}
+Use coordinates $x_1,\ldots,x_r,z$. On the first exceptional $\PP^r$
+choose a grid $T=T_1\times\cdots\times T_r$ in the chart $z\ne0$, with
+$T_i\subset k$ of cardinality $t$. Take the map with coordinate ideal
+\[
+ K_T=(G_1,\ldots,G_r)+\m^{t+1},\qquad
+ G_i=\prod_{\alpha\in T_i}(x_i-\alpha z).
+\]
+Use the $G_i$ and all degree-$(t+1)$ monomials as coordinates.
+The $G_i$ cut out the reduced grid on the exceptional space, since
+their restrictions at infinity are $x_i^t$ and each univariate factor
+has simple roots. In the first blowup chart $x_i=zu_i$, division by
+$z^t$ gives the residual ideal
+\[
+ \left(\prod_{\alpha\in T_1}(u_1-\alpha),\ldots,
+       \prod_{\alpha\in T_r}(u_r-\alpha), z\right).
+\]
+It is the maximal ideal at each of the $t^r$ points. Blow up these
+points to obtain $W_T$, with the same notation $E^*,S$ as before,
+and new exceptional divisors $F_p$ for $p\in T$. The generated class is
+\[
+ C_T=tA_0-\sum_{p\in T}F_p,\qquad A_0=[\OO(-E^*)],
+\]
+where each $F_p$ stands for the class of $\OO(F_p)$.
+
+In fact $K_T$ is complete. A global section of $K_T\OO_{W_T}$
+has order at least $t$ at the origin, and its homogeneous part of
+degree $t$ vanishes on $T$. After setting $z=1$, divide that part
+successively by the monic polynomials $G_i(u,1)$. The quotients are
+constants by the total degree bound. The remainder has degree less
+than $t$ in each variable and vanishes on the grid, so is zero by
+univariate interpolation in each variable. Homogenising shows that the
+degree-$t$ part lies in the span of the $G_i$. Thus the section belongs
+to $K_T$, and \eqref{eq:pushcomplete} proves completeness.
+
+\emph{Indecomposability.}
+Every generated class on $W_T$ has the form
+$aA_0-\sum_{p\in T}b_p F_p$. Restrictions to the $F_p$ and to the
+strict transform of a general line in $S$ give $b_p\ge0$ and $a\ge0$.
+Taking the top self-intersection on $S=\Bl_T\PP^r$ gives
+\[
+ a^r-\sum_{p\in T}b_p^r\ge0 .
+\]
+In particular a nontrivial generated class has $a>0$.
+A splitting of $C_T$ into two such classes would give
+$a_1+a_2=t$ with $a_1,a_2>0$. At each $p$ the two nonnegative
+integral coefficients sum to one, so exactly one equals one. Adding
+the two intersection inequalities would give
+\[
+ t^r=|T|\le a_1^r+a_2^r<(a_1+a_2)^r=t^r ,
+\]
+since $r\ge2$. Theorem~\ref{thm:genfactor} proves that $C_T$ is
+elementary among all map classes.
+
+\emph{The components.}
+On $S$ only the $r$ coordinates from the $G_i$ can be nonzero, so its
+image has dimension at most $r-1$. On each $F_p$ the residual generators
+span all linear forms, giving a linear embedding of $\PP^r$.
+The images of the $F_p$ on the normalised graph are distinct divisors
+since the contraction is birational and its target is normal.
+Each maps finitely and birationally onto a linear space, hence is
+a polarised projective space as asserted. The fibre is supported on
+the effective Cartier divisor defined by $K_T$ on the normalised
+graph, so every irreducible component has dimension $r$. This accounts
+for all components, proving (i).
+
+\emph{Two partitions of the same polarisation.}
+Now take $t=2n$. Partition each $T_i$ into two sets of $n$ elements.
+Their products partition $T$ into $2^r$ grids $U$ of side $n$.
+The model $W_T$ dominates each $W_U$ by blowing up the remaining
+points. On $W_T$ the pullback of $C_U$ has coefficient one at the
+points of $U$ and zero at the other points. Hence
+\begin{equation}\label{eq:gridrelation}
+ \sum_{U} C_U
+ =2^r nA_0-\sum_{p\in T} F_p
+ = C_T+(2^r-2)n A_0 .
+\end{equation}
+All the $C_U$ and $C_T$ are elementary by (i), and $A_0$ is elementary
+by its order one. Both expressions are therefore elementary
+factorisations of the same class. In the ideal description the equality is
+\[
+ \overline{\prod_{U} K_U}
+ =\overline{\m^{(2^r-2)n}K_T}.
+\]
+Here $\m^{(2^r-2)n}$ contributes $(2^r-2)n$ copies of $\m$.
+Each of $\m$, $K_T$ and the $K_U$ is $*$-irreducible by
+Remark~\ref{rem:isolatedfactor}.
+The ratio $\big(1+(2^r-2)n\big)/2^r$ tends to infinity, giving the
+claimed unboundedness.
+\end{proof}
+
+For instance, on a threefold a square grid of side $2n$ splits into
+four grids of side $n$. Formula~\eqref{eq:gridrelation} then gives
+lengths $4$ and $2n+1$. We only need these two lengths here, whereas
+Theorem~\ref{thm:fiveatoms} determines the entire set of lengths for
+its three-point model.
+
+\section{Questions}\label{sec:questions}
+
+\begin{question}[Singular sources]
+Find the analogue of Theorem~\ref{thm:E} on a rational surface germ. In the restriction argument $p_*\cM_f^\vee$
+need no longer be free over a singular base, so the length of $B/JB$ need
+not equal $r\len(R/J)$. In general the answer differs from $-F_f\cdot F_g$ (for the maximal ideal map of the $A_1$ point
+the dimension is $4$ while the intersection gives $2$). Is there a formula in
+terms of the dual graph and the reflexive modules for all rational germs?
+\end{question}
+
+\begin{question}[The contraction algebra]
+For a smooth surface germ, which finite-dimensional algebras occur as
+$\Acon(f)$? Corollary~\ref{cor:cartan} determines the Cartan matrix of the
+basic algebra from the intersection pairing. What additional data determine
+the multiplication?
+\end{question}
+
+\begin{question}[Tilting in higher dimension]
+Beyond Theorem~\ref{thm:koszul}, classify the maps for which
+$\bigoplus_{j=0}^{l}\OO_{\Yn}(j)$ is tilting, $l=\dim\Yn_x$, allowing
+non-Cartier hyperplane pullback or non-isolated indeterminacy. Compare \B{Question~11.2}.
+\end{question}
+
+\begin{question}[Threefolds]
+Which terminal threefold germs admit a singular linear type map with one-dimensional fibre? By
+Section~\ref{sec:threefolds} this is governed by the lengths of the curves on small modifications and
+by the algebraic class group.
+\end{question}
+
+\begin{question}[A higher-dimensional bound]
+Even on a smooth threefold Example~\ref{ex:unbounded} rules out a bound for
+$\delta_x(f)\lambda_x(f)^a$ for any fixed $a>0$. For fixed $d\ge3$ and
+$\epsilon>0$, is the degree bounded for isolated base points on smooth $d$-folds
+under the stronger hypothesis $\lambda_x(f)\ge d-2+\epsilon$?
+\end{question}
+
+\begin{question}[Elementary factors and their fibres]
+For isolated base points on a smooth threefold, which reduced polarised
+fibres occur for elementary classes? In the grid construction of
+Theorem~\ref{thm:grid}, determine the full set of factorisation lengths
+of the class in \eqref{eq:gridrelation}. Which incidences among the
+points affect this set?
+\end{question}
+
+\begin{question}[Composition]
+For a birational map of smooth projective surfaces $\varphi\colon X\ratmap X'$ with a fixed projective embedding of the target, and $g\colon X'\ratmap\PP^n$,
+express $\cM_{g\circ\varphi}$ and $\Acon(g\circ\varphi)$ in terms of those of $g$ and of the QLT factors
+of $\varphi$. By Theorem~\ref{thm:E} the numerical shadow of this is the behaviour of local
+intersection numbers under composition \textup{(}\B{\S11.5, \S11.11}\textup{)}.
+\end{question}
+
+
+\clearpage
+\begin{thebibliography}{HVdB}\small
+\bibitem[B]{B} C.~Birkar, \emph{Singularities of rational maps: foundations and surfaces}, \href{https://arxiv.org/abs/2608.16218}{arXiv:2608.16218v1}.
+\bibitem[Bou]{Bou} N.~Bourbaki, \emph{Groupes et alg\`ebres de Lie}, Ch.~IV--VI.
+\bibitem[DW]{DW} W.~Donovan, M.~Wemyss, \emph{Noncommutative deformations and flops}, Duke Math. J. 165 (2016). \href{https://arxiv.org/abs/1309.0698}{arXiv:1309.0698}.
+\bibitem[Go]{Go} S.~Goto, \emph{Integral closedness of complete-intersection ideals}, J. Algebra 108 (1987), 151--160.
+\bibitem[Har]{Har} R.~Hartshorne, \emph{Algebraic Geometry}, Springer GTM 52.
+\bibitem[HVdB]{HVdB} L.~Hille, M.~Van den Bergh, \emph{Fourier--Mukai transforms}, in Handbook of Tilting Theory, LMS Lecture Note Ser. 332 (2007). \href{https://arxiv.org/abs/math/0402043}{arXiv:math/0402043}.
+\bibitem[HS]{HS} C.~Huneke, I.~Swanson, \emph{Integral Closure of Ideals, Rings, and Modules},
+London Math. Soc. Lecture Note Ser. 336, Cambridge University Press, 2006.
+\bibitem[KM]{KM} J.~Koll\'ar, S.~Mori, \emph{Birational Geometry of Algebraic Varieties}, Cambridge Tracts 134.
+\bibitem[Laz]{Laz} R.~Lazarsfeld, \emph{Positivity in Algebraic Geometry II}, Springer.
+\bibitem[Lew]{Lewis} E.~Lewis, \emph{Factorization in the monoid of integrally closed ideals},
+\href{https://doi.org/10.1080/00927872.2024.2374437}{Comm. Algebra 53 (2025), 259--271}.
+Numbering follows \href{https://arxiv.org/abs/2211.08391}{arXiv:2211.08391}.
+\bibitem[Li]{Li} J.~Lipman, \emph{Rational singularities, with applications to algebraic surfaces and unique factorization}, \href{https://www.numdam.org/item/PMIHES_1969__36__195_0/}{Publ. Math. IH\'ES 36 (1969), 195--279}.
+\bibitem[Lip]{LipC} J.~Lipman, \emph{On complete ideals in regular local rings},
+in \emph{Algebraic Geometry and Commutative Algebra in Honor of Masayoshi Nagata},
+vol.~I, 1988, 203--231.
+\bibitem[Stacks]{Stacks} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/0AYQ}{Tag 0AYQ}
+and \href{https://stacks.math.columbia.edu/tag/01Q1}{Tag 01Q1}.
+\bibitem[VdB]{VdB} M.~Van den Bergh, \emph{Three-dimensional flops and noncommutative rings}, Duke Math. J. 122 (2004). Proposition numbering as in \href{https://arxiv.org/abs/math/0207170}{arXiv:math/0207170}.
+\bibitem[Wem]{Wem} M.~Wemyss, \emph{The $\mathrm{GL}(2)$ McKay correspondence}, \href{https://arxiv.org/abs/0809.1973}{arXiv:0809.1973}.
+\end{thebibliography}
+
+\end{document}
